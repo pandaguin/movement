@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const nodes=new Map();const el=()=>({addEventListener(){},classList:{add(){},remove(){}},textContent:'',style:{}});
 const context=vm.createContext({console,Date,JSON,Math,Number,Object,String,Set,Array,Boolean,structuredClone,crypto:require('node:crypto').webcrypto,localStorage:{getItem(){return null},setItem(){}},matchMedia:()=>({matches:false}),document:{querySelector(s){if(!nodes.has(s))nodes.set(s,el());return nodes.get(s)},querySelectorAll(){return []},addEventListener(){}},window:{},performance:{now:()=>10000},setTimeout(){},clearTimeout(){},setInterval(){return 1},clearInterval(){}});
-for(const f of ['data','motion','app'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8').replace(/render\(\);\s*if\(typeof initializeSync[\s\S]*$/,''),context);
+for(const f of ['data','motion','poses','app'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8').replace(/render\(\);\s*if\(typeof initializeSync[\s\S]*$/,''),context);
 const run=s=>vm.runInContext(s,context);
 assert.equal(run('EXERCISES.length'),40);
 assert.equal(run('new Set(EXERCISES.map(e=>e.id)).size'),40);
@@ -24,4 +24,11 @@ assert.equal(run('session.elapsed'),3);
 assert.equal(run('session.running=true;session.last=-40000;accrue();session.elapsed'),30);
 assert.equal(run("timeText(60)"),'1:00');
 assert.equal(run('timeText(59.8)'), '1:00');
-console.log('21 checks passed: library, posture diagrams, dates, adaptation, backup validation, timer.');
+// Outline figures: every exercise has sourced poses that render cleanly.
+assert.equal(run("EXERCISES.every(e=>FIGURES[e.id]&&FIGURES[e.id].refs.length&&[2,3].includes(FIGURES[e.id].frames.length)&&FIGURES[e.id].captions.length===FIGURES[e.id].frames.length)"),true);
+assert.equal(run("EXERCISES.every(e=>{const h=storyboard(e);return h.includes('outline-figure')&&(h.match(/<svg/g)||[]).length===FIGURES[e.id].frames.length&&!/NaN|undefined/.test(h)})"),true);
+assert.equal(run("EXERCISES.every(e=>layoutFrames(FIGURES[e.id]).figs.every(f=>(f.reachErr||0)<5))"),true,'supported hands reach their chair, wall or band');
+assert.equal(run("EXERCISES.every(e=>layoutFrames(FIGURES[e.id]).figs.every(f=>Math.max(...[...f.groups.main,...f.groups.farLeg].flat().map(p=>p[1]))<1.5))"),true,'no body part sinks through the floor');
+assert.equal(run("Object.keys(MOTION_FIGURE).every(m=>FIGURES[MOTION_FIGURE[m]])&&EXERCISES.every(e=>MOTION_FIGURE[e.motion])"),true,'custom exercises map to a figure');
+assert.equal(run("diagram('punch','Cardio','custom-123').includes('outline-figure')"),true);
+console.log('27 checks passed: library, outline figures, dates, adaptation, backup validation, timer.');

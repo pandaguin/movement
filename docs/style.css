@@ -6,3 +6,9 @@
 @media(max-width:600px){.hero{min-height:325px}.hero-art{right:14px;width:29%;height:160px;bottom:55px}.hero-copy{width:70%}.hero-secondary{gap:14px;flex-wrap:wrap}.hero-secondary .linkbtn{font-size:13px}.topline>.row>.muted{display:none}.source-photo img{min-height:160px;max-height:300px}.posture-panels{gap:3px;padding:8px}.posture-panels svg{height:160px}.posture-panels figcaption{font-size:11px}.posture-panels figcaption b{display:block;margin:0 auto 4px}.form-steps{font-size:14px}.timer-art{height:140px;width:140px}}
 .source-photo>a{display:block;min-height:180px;background:#fff}.posture-panels{overflow-x:auto}.source-photo a:focus-visible{outline-offset:-4px}.exercise-body p{min-height:60px}
 @media(max-width:600px){.posture-panels{grid-template-columns:repeat(3,minmax(150px,1fr));padding:12px}.posture-panels svg{height:210px}.posture-panels:after{content:'Scroll to compare all three positions';font-size:12px;grid-column:1 / -1;text-align:center;padding:8px}.source-photo>a{min-height:150px}}
+
+.posture-panels{grid-template-columns:repeat(var(--panels,3),1fr)}
+@media(max-width:600px){.posture-panels{grid-template-columns:repeat(var(--panels,3),minmax(150px,1fr));overflow-x:auto}.posture-panels:after{content:'Scroll sideways to compare the positions'}}
+.outline-figure text{font-family:inherit}
+.source-photo-wrap{margin-top:12px}.source-photo-wrap summary{cursor:pointer;font-weight:600;padding:6px 0}
+.figure-note{margin-top:8px}
