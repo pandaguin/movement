@@ -1,2 +1,56 @@
-# movement
-Responsive movement-break app with guided exercises, posture references and private progress syncing.
+# Movement
+
+Responsive exercise-snack app with private account-based sync, posture guides and a flexible weekly tracker.
+
+## Run / build / test
+
+- `npm run dev`: Node 24 local preview with SQLite. The local-only adapter uses a dedicated fake identity, never included in production.
+- `npm run build`: embeds the UI assets and sync API in `dist/server/index.js` for Cloudflare Workers.
+- `npm test`: application and multi-device sync integration checks.
+
+No npm dependencies or installation required. The hosted runtime uses the Sites-provided identity headers and the D1 binding `DB`. SQL migrations live in `drizzle/` and are applied by Sites on publication. Development uses `.local/preview.sqlite` and does not touch hosted user data.
+
+## Features
+
+40 exercises with muscle/benefit/equipment tags; a flexible movement menu and custom exercises; a skip button for the next suggested break; readiness-aware suggestions; spoken instructions; a 30–120 second timer; activity logs and weekly coverage.
+
+Static form guides replace the original stick-figure loops. Sixteen exercises include sourced NHS photographs, with a source link and full-size view. The other guides use closed-contour human-body schematics in three positions with written posture steps. These are not clinically reviewed demonstrations. Photo variations are explicitly noted. Recommended next breaks prioritize exercises with sourced photos (and simple recovery options). The full library remains available. Open the guide before starting or pause the timer to review it.
+
+## Sync behavior
+
+The app reads and writes `/api/sync`. The server requires a trusted Sites identity or a signed, account-scoped Pages token, isolates every query by user ID, accepts bounded JSON batches and restricts cross-origin requests to the published Pages origin.
+
+Activity logs and custom exercises are independent records, readiness is stored by date, settings by key, and the menu as one record. A persistent browser outbox queues offline edits. Record timestamps use a monotonic logical clock with a device tie-breaker; conflicts on the same record use the later stamp. Tombstones preserve deletions. Independent records from simultaneous devices are merged rather than replacing the entire history.
+
+The first successful sync imports legacy local activities/preferences without overwriting records already present in the account. Polling runs every 15 seconds while visible and idle, and reconnection/focus triggers a refresh. In-progress sessions remain device-local. Importing a backup replaces synced data after confirmation. Last-write-wins assumes roughly accurate device clocks and does not merge simultaneous changes to the same menu or note.
+
+## Files
+
+- `dist/data.js`: exercise library
+- `dist/motion.js`: static technical posture diagrams
+- `dist/guides.js`: three-step cues and NHS photo source mappings
+- `dist/sync.js`: outbox, merge, migration and sync status
+- `dist/app.js`: UI and session tracking
+- `worker/api.mjs`: authenticated D1 API
+- `scripts/build.mjs`: deterministic Worker build
+- `drizzle/0000_movement_sync.sql`: record table migration
+
+## Scope
+
+Voice uses the browser/OS speech engine. Timers pause when the page becomes hidden. Reminders only run while the app is open. Vigorous minutes are self-reported and never inferred from exercise selection. Visual category bars show variety, not a prescribed exercise dose. User data is not sent to photo providers; external images are ordinary browser image requests. NHS imagery remains externally hosted with attribution; network access is needed to view it.
+
+## Sources
+
+https://www.nhs.uk/live-well/exercise/strength-exercises/
+https://www.nhs.uk/live-well/exercise/sitting-exercises/
+https://www.nhs.uk/live-well/exercise/balance-exercises/
+https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/
+https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure/
+
+## Public GitHub Pages deployment
+
+The frontend is published from `main` → `/docs` in `pandaguin/movement`. Run `node scripts/build-pages.mjs` after editing the UI. The generated files are committed so Pages needs no build workflow or additional repository permissions.
+
+The full app is public. Signing in uses the existing Sites authentication on the backend; successful login returns to Pages with a 30-day, account-scoped API credential in the URL fragment. The frontend checks a random per-navigation state and immediately removes the fragment. The signing key is a server runtime secret (`PAGES_SYNC_SIGNING_KEY`), never included in source or Pages assets. The backend accepts only the exact Pages origin for CORS; every data query still checks user identity. Changing the GitHub owner or repository path requires updating `worker/pages-auth.mjs` and rebuilding both deployments. Tokens expire after 30 days; signing in again reconnects the browser.
+
+Site access is public; stored movement records remain account-private. Signing out or switching accounts separates cached data, with local per-account snapshots preserved on the same device.

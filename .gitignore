@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+*.tar.gz
+*.zip
+dist/qa-mobile.html
+.local/
+dist/server/
+dist/.openai/
