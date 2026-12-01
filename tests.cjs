@@ -54,4 +54,9 @@ assert.equal(run("$('#modal').innerHTML.includes('data-delete-row=\"t1\"')&&$('#
 assert.equal(run("activityList('vigorous');($('#modal').innerHTML.match(/data-edit-row=/g)||[]).length"),1,'vigorous list only shows breaks with vigorous minutes');
 assert.equal(run("activityList('variety');$('#modal').innerHTML.includes('not yet this week')"),true,'variety list groups by category');
 assert.equal(run("editLog('t2');$('#modal').innerHTML.includes('Edit activity')&&$('#modal').innerHTML.includes('datetime-local')&&$('#modal').innerHTML.includes('Save changes')"),true,'edit opens prefilled with date and time');
-console.log('46 checks passed: library, outline figures, movement points, activity logging and editing, dates, adaptation, backup validation, timer.');
+// Settings save on change, and invalid numbers are reverted.
+assert.equal(run("$('#daily').value='6';$('#weekly').value='30';$('#daily-points').value='20';$('#weekly-points').value='120';$('#times').value='10:00';$('#duration').value='90';saveSettings();[state.settings.daily,state.settings.weekly,state.settings.dailyPoints,state.settings.weeklyPoints,state.settings.duration].join()"),'6,30,20,120,90','settings save without a save button');
+assert.equal(run("$('#daily').value='99';saveSettings();state.settings.daily+'/'+$('#daily').value"),'6/6','out-of-range value is rejected and reverted');
+assert.equal(run("state.settings.equipment.join()"),'None','equipment follows the checkboxes');
+assert.equal(run("equipment='Mine';filter='All';search='';muscle='All';library();$('#app').innerHTML.includes(EXERCISES.filter(e=>e.equipment==='None').length+' exercises')"),true,'library defaults to the equipment you have');
+console.log('50 checks passed: library, outline figures, movement points, activity logging and editing, settings autosave, dates, adaptation, backup validation, timer.');
