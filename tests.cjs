@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const nodes=new Map();const el=()=>({addEventListener(){},classList:{add(){},remove(){}},textContent:'',style:{}});
+const nodes=new Map();const el=()=>({addEventListener(){},classList:{add(){},remove(){},toggle(){}},textContent:'',style:{},showModal(){this.open=true},close(){this.open=false},focus(){},querySelectorAll(){return []}});
 const context=vm.createContext({console,Date,JSON,Math,Number,Object,String,Set,Array,Boolean,structuredClone,crypto:require('node:crypto').webcrypto,localStorage:{getItem(){return null},setItem(){}},matchMedia:()=>({matches:false}),document:{querySelector(s){if(!nodes.has(s))nodes.set(s,el());return nodes.get(s)},querySelectorAll(){return []},addEventListener(){}},window:{},performance:{now:()=>10000},setTimeout(){},clearTimeout(){},setInterval(){return 1},clearInterval(){}});
-for(const f of ['data','motion','poses','score','app'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8').replace(/render\(\);\s*if\(typeof initializeSync[\s\S]*$/,''),context);
+for(const f of ['data','motion','poses','score','logging','app'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8').replace(/render\(\);\s*if\(typeof initializeSync[\s\S]*$/,''),context);
 const run=s=>vm.runInContext(s,context);
 assert.equal(run('EXERCISES.length'),40);
 assert.equal(run('new Set(EXERCISES.map(e=>e.id)).size'),40);
@@ -41,4 +41,10 @@ assert.equal(run("state.logs=[{seconds:60,effort:4,id:'march',category:'Cardio',
 assert.equal(run("scoreRings().includes('class=\"rings\"')&&scoreRings().includes('4 / 15 pts')"),true,'Today ring shows points against the default goal');
 assert.equal(run("state.logs=[];validBackup({version:1,...state,settings:{...state.settings,dailyPoints:20,weeklyPoints:120}})"),true);
 assert.equal(run("validBackup({version:1,...state,settings:{...state.settings,dailyPoints:0}})"),false);
-console.log('36 checks passed: library, outline figures, movement points, dates, adaptation, backup validation, timer.');
+// Log an activity picker and details step.
+assert.equal(run("logPicker.search='';logPicker.category='All';manualLog();($('#log-list').innerHTML.match(/data-log-pick=/g)||[]).length"),40,'picker lists every exercise once');
+assert.equal(run("$('#log-list').innerHTML.includes('On your menu')&&$('#log-list').innerHTML.includes('outline-figure')&&$('#log-list').innerHTML.includes('pts/min')"),true);
+assert.equal(run("logPicker.category='Balance';manualLog();($('#log-list').innerHTML.match(/data-log-pick=/g)||[]).length"),4,'category filter');
+assert.equal(run("logPicker.category='All';logPicker.search='stair';manualLog();$('#log-list').innerHTML.includes('Steady stair climbing')&&($('#log-list').innerHTML.match(/data-log-pick=/g)||[]).length"),1,'search');
+assert.equal(run("logPicker.search='';feedback(get('march'),60,'Regular',true);$('#modal').innerHTML.includes('points-breakdown')&&$('#modal').innerHTML.includes('How long?')"),true,'details step shows time and breakdown');
+console.log('41 checks passed: library, outline figures, movement points, activity logging, dates, adaptation, backup validation, timer.');

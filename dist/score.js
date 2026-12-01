@@ -57,7 +57,7 @@ function scoreRings() {
     {label: 'This week', value: week, goal: goals.weekly, color: RING_COLORS.week, text: `${showPoints(week)} / ${goals.weekly} pts`, note: week >= goals.weekly ? 'Weekly goal reached' : 'A flexible weekly aim'},
     {label: 'Variety', value: variety, goal: 5, color: RING_COLORS.variety, text: `${variety} / 5 categories`, note: 'This week'},
   ];
-  return `<section class="panel score-panel">${ringsSVG(rings)}<div class="ring-legend"><div class="sectionhead"><h3>Your movement points</h3><button class="linkbtn" id="score-help">How points work</button></div>${rings.map(r => `<div class="ring-row"><i style="background:${r.color}"></i><div><span class="label">${r.label}</span><strong>${r.text}</strong><small>${r.note}</small></div></div>`).join('')}</div></section>`;
+  return `<section class="panel score-panel">${ringsSVG(rings)}<div class="ring-legend"><div class="sectionhead"><h3>Your movement points</h3><button class="btn small primary score-log" data-log>${ico('plus')} Log activity</button></div>${rings.map(r => `<div class="ring-row"><i style="background:${r.color}"></i><div><span class="label">${r.label}</span><strong>${r.text}</strong><small>${r.note}</small></div></div>`).join('')}<button class="linkbtn" id="score-help">How points work</button></div></section>`;
 }
 
 // Settings: goals, the formula, and every exercise's rating.
