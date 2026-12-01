@@ -12,13 +12,15 @@ const makeLog=(uid)=>`({uid:'${uid}',id:'march',name:'March',category:'Cardio',m
 a(`state.logs.push(${makeLog('activity-a')});save()`);b(`state.logs.push(${makeLog('activity-b')});save()`);
 await a('syncNow()');await b('syncNow()');await a('syncNow()');assert.equal(a('state.logs.length'),2);assert.equal(b('state.logs.length'),2);
 a("state.logs=state.logs.filter(l=>l.uid!=='activity-a');save()");await a('syncNow()');b('state.settings.daily=5;save()');await b('syncNow()');await a('syncNow()');assert.equal(b('state.logs.length'),1);assert.equal(a('state.settings.daily'),5);
+// Editing a logged activity on one device updates it on the other.
+a("updateLog('activity-b',{effort:8,seconds:120,notes:'edited'})");await a('syncNow()');await b('syncNow()');assert.equal(b("JSON.stringify((({effort,seconds,notes})=>({effort,seconds,notes}))(state.logs.find(x=>x.uid==='activity-b')))"),'{"effort":8,"seconds":120,"notes":"edited"}');
 await other('syncNow()');assert.equal(other('state.logs.length'),0);assert.equal(other('state.settings.daily'),4);
 a("state.readiness[dateKey()]={energy:'Low',sore:'wrist',notes:'test note'};state.routine=['step'];save()");await a('syncNow()');await b('syncNow()');assert.equal(b('ready().notes'),'test note');assert.equal(b('state.routine[0]'),'step');
 const before=a('state.routine.join()');const first=a('recommended().id');a(`skippedSuggestions.add('${first}')`);assert.notEqual(a('recommended().id'),first);assert.equal(a('state.routine.join()'),before);
 // A newly connected browser must not revive a cloud tombstone with legacy data.
 const legacy=client('alice');legacy(`state.logs.push(${makeLog('activity-a')});syncBaseline=flattenState(state)`);await legacy('syncNow()');assert.equal(legacy("state.logs.some(l=>l.uid==='activity-a')"),false);
 assert.equal(a("EXERCISES.every(e=>FORM_STEPS[e.id]?.length===3)"),true);
-console.log('Sync integration passed: two devices, concurrent additions, deletion tombstones, account isolation, settings/menu/readiness, legacy migration, skip and 40 form guides.');
+console.log('Sync integration passed: two devices, concurrent additions, deletion tombstones, account isolation, settings/menu/readiness, legacy migration, activity edits, skip and 40 form guides.');
 const {makePagesToken,readPagesToken,pagesConnect}=await import('./worker/pages-auth.mjs');
 const testSecret='test-signing-key-is-not-a-production-credential';
 const token=await makePagesToken('alice',testSecret);

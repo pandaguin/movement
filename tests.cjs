@@ -47,4 +47,11 @@ assert.equal(run("$('#log-list').innerHTML.includes('On your menu')&&$('#log-lis
 assert.equal(run("logPicker.category='Balance';manualLog();($('#log-list').innerHTML.match(/data-log-pick=/g)||[]).length"),4,'category filter');
 assert.equal(run("logPicker.category='All';logPicker.search='stair';manualLog();$('#log-list').innerHTML.includes('Steady stair climbing')&&($('#log-list').innerHTML.match(/data-log-pick=/g)||[]).length"),1,'search');
 assert.equal(run("logPicker.search='';feedback(get('march'),60,'Regular',true);$('#modal').innerHTML.includes('points-breakdown')&&$('#modal').innerHTML.includes('How long?')"),true,'details step shows time and breakdown');
-console.log('41 checks passed: library, outline figures, movement points, activity logging, dates, adaptation, backup validation, timer.');
+// Activity lists behind the stat cards, editing and deleting.
+run("state.logs=[];const mk=(uid,id,day,at,v)=>{const e=get(id);state.logs.push({uid,id,name:e.name,category:e.category,muscles:e.muscles,benefits:e.benefits,day,at,seconds:60,effort:4,vigorous:v,notes:'',mode:'Regular'})};const n=new Date();mk('t1','march',dateKey(),n.toISOString(),0.5);mk('t2','chest',dateKey(),n.toISOString(),0);");
+assert.equal(run("activityList('today');($('#modal').innerHTML.match(/data-edit-row=/g)||[]).length"),2,'today list shows each activity with an edit button');
+assert.equal(run("$('#modal').innerHTML.includes('data-delete-row=\"t1\"')&&$('#modal').innerHTML.includes('pts')"),true);
+assert.equal(run("activityList('vigorous');($('#modal').innerHTML.match(/data-edit-row=/g)||[]).length"),1,'vigorous list only shows breaks with vigorous minutes');
+assert.equal(run("activityList('variety');$('#modal').innerHTML.includes('not yet this week')"),true,'variety list groups by category');
+assert.equal(run("editLog('t2');$('#modal').innerHTML.includes('Edit activity')&&$('#modal').innerHTML.includes('datetime-local')&&$('#modal').innerHTML.includes('Save changes')"),true,'edit opens prefilled with date and time');
+console.log('46 checks passed: library, outline figures, movement points, activity logging and editing, dates, adaptation, backup validation, timer.');

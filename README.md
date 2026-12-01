@@ -22,6 +22,8 @@ Every logged break earns points: **minutes × exercise rating × effort factor**
 
 To log something you did without the timer, use **Log activity** on the Today page (a floating button on phones), the check button next to any exercise on your movement menu, or Progress → Log an activity. The picker has search, category filters and each exercise's drawing and intensity; the next step sets the time and felt effort and shows the points breakdown and its effect on today's ring before saving.
 
+The four summary cards (today's breaks, this week's breaks, vigorous minutes, weekly variety) open a list of the matching activities, grouped by day or category, with the date and time, duration, felt effort, points and notes. Each entry can be edited (date and time, duration, effort, vigorous minutes, notes) or deleted, and the Recent movement list on Progress has the same edit and delete buttons. Edits replace the stored log rather than changing it in place, so they sync to other devices.
+
 ## Sync behavior
 
 The app reads and writes `/api/sync`. The server requires a trusted Sites identity or a signed, account-scoped Pages token, isolates every query by user ID, accepts bounded JSON batches and restricts cross-origin requests to the published Pages origin.

@@ -39,3 +39,11 @@
 .log-fab{display:none}
 @media(max-width:600px){.log-fab{display:flex;position:fixed;right:16px;bottom:88px;z-index:20;align-items:center;gap:8px;border:0;border-radius:30px;padding:13px 18px;background:var(--gradient);color:#24263b;font-weight:700;font-size:14px;box-shadow:0 8px 24px #0008}.log-fab svg{width:18px;height:18px}
 .pb-eq b{font-size:17px}.pb-total b{font-size:20px}.pb-eq small{font-size:10px}dialog{padding:20px 16px}.log-row .mini-art{width:50px;height:50px}}
+[data-stat]{cursor:pointer;position:relative;transition:border-color .15s,background .15s}[data-stat]:hover,[data-stat]:focus-visible{border-color:#b9918b;background:#1f2942}[data-stat]:after{content:'View ›';position:absolute;top:18px;right:18px;font-size:12px;color:#ffcf9e;opacity:.8}
+.activity-list h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px;display:flex;justify-content:space-between;gap:10px}.activity-list h4 .muted{text-transform:none;letter-spacing:0}
+.activity-row{display:flex;gap:12px;align-items:center;background:#1d2740;border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 8px;margin-bottom:8px}.activity-row .mini-art{width:52px;height:52px}
+.activity-text{flex:1;min-width:0;display:grid;gap:3px}.activity-text strong{font-size:15px}.activity-text small{font-size:12px;color:var(--muted)}.activity-text .pts{color:#ffb766;font-weight:700}.activity-note{font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.activity-actions{display:flex;gap:6px;align-items:center;flex:none}.activity-actions .iconbtn svg,.history-item .iconbtn svg{width:17px;height:17px}.iconbtn.danger{color:#ff9ca8}.confirm-text{font-size:13px;color:#ff9ca8;margin-right:2px}
+.history-item .iconbtn+.iconbtn{margin-left:-4px}
+@media(max-width:600px){.activity-row{flex-wrap:wrap}.activity-actions{margin-left:auto}.activity-row .activity-text{flex-basis:calc(100% - 66px)}[data-stat]:after{top:12px;right:12px;font-size:11px}}
+[data-stat] .label{padding-right:46px}
