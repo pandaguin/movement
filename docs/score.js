@@ -70,7 +70,7 @@ function scoreSettings() {
 <div class="notice">Points = <strong>minutes × exercise rating × effort factor</strong></div>
 <table class="score-table"><tr><th>Felt effort</th><td>2/10</td><td>4/10</td><td>6/10</td><td>8/10</td><td>10/10</td></tr><tr><th>Effort factor</th><td>×0.8</td><td>×1.0</td><td>×1.2</td><td>×1.4</td><td>×1.6</td></tr></table>
 <details class="mt"><summary>Ratings for every exercise (points per minute)</summary>${groups.map(([level, list]) => list.length ? `<h4>${level} <span class="muted small">${level === 'Vigorous' ? '6+ per minute' : level === 'Moderate' ? '3–6 per minute' : 'under 3 per minute'}</span></h4><ul class="rating-list">${list.map(e => `<li><span style="color:${CATEGORIES[e.category]}">●</span> ${esc(e.name)}<b>${exerciseRating(e).toFixed(1)}</b></li>`).join('')}</ul>` : '').join('')}</details>
-<button class="btn primary mt" data-save-goals>Save goals</button><p class="hint mt">Ratings are approximate energy costs (METs) from the Compendium of Physical Activities. Custom exercises use their category’s typical rating.</p></section>`;
+<p class="hint mt">Ratings are approximate energy costs (METs) from the Compendium of Physical Activities. Custom exercises use their category’s typical rating.</p></section>`;
 }
 
 // Progress: points per day this week and where they came from.
