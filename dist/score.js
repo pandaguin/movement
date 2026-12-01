@@ -23,6 +23,9 @@ const EXERCISE_RATING = {
   single: 2.3, tandem: 2.0, weight: 2.3, linewalk: 2.5,
   // Recovery
   breath: 1.3, stroll: 2.8,
+  // Seven-minute workout (Klika & Jordan, ACSM Health & Fitness Journal, 2013) and burpees
+  jumpjack: 7.7, highknees: 8.0, burpee: 8.0, stepup: 5.0, airsquat: 5.0, lunge: 4.0, wallsit: 3.5,
+  pushup: 3.8, pushrot: 4.0, dips: 3.8, crunch: 3.8, plank: 3.8, sideplank: 3.5,
 };
 // Custom exercises (and logs of deleted ones) fall back to a typical value for their category.
 const CATEGORY_RATING = {Cardio: 4.0, Strength: 3.0, Mobility: 2.0, Balance: 2.2, Recovery: 1.5};

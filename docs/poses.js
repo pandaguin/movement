@@ -18,6 +18,7 @@ const NHS = {
   balance: 'https://www.nhs.uk/live-well/exercise/balance-exercises/',
   warmup: 'https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/',
 };
+const SEVEN = 'Klika & Jordan 2013, ACSM Health & Fitness Journal 17(3):8–13';
 const FEDB = name => `https://github.com/yuhonas/free-exercise-db (${name})`;
 
 // Reusable bases.
@@ -364,7 +365,138 @@ const FIGURES = {
     captions: ['Sit tall, feet flat', 'Lift one foot a little', 'Lower gently and switch'],
     frames: [{}, {n: {th: 104, sh: 4}}, {f: {th: 104, sh: 4}}],
   },
+
+  // ---------------------------------------------------------------- Seven-minute workout
+  // Klika & Jordan, "High-intensity circuit training using body weight", ACSM Health & Fitness Journal 17(3), 2013.
+  jumpjack: {
+    view: 'front', anchor: 'hip', track: ['rWrist', 'lWrist', 'rAnkle', 'lAnkle'], refs: [SEVEN + ' (jumping jacks)'],
+    captions: ['Feet together, arms down', 'Jump wide, arms overhead', 'Jump back, land softly'],
+    frames: [
+      {l: {th: 2, sh: 0, ua: 8}, r: {th: 2, sh: 0, ua: 8}},
+      {l: {th: 17, sh: 13, ua: 160, fa: 168, hd: 172}, r: {th: 17, sh: 13, ua: 160, fa: 168, hd: 172}},
+      {l: {th: 2, sh: 0, ua: 8}, r: {th: 2, sh: 0, ua: 8}, ghostOf: 1},
+    ],
+  },
+  wallsit: {
+    view: 'side', anchor: 'nToe', track: ['hip'], refs: [SEVEN + ' (wall sit)'],
+    base: {n: {ua: 6, fa: 70, hd: 78}, f: {ua: 4, fa: 68, hd: 76}},
+    props: [{type: 'wall', at: 'hip', dx: -.078, side: -1}],
+    captions: ['Back on the wall, feet forward', 'Slide down until knees are bent', 'Hold, then slide back up'],
+    frames: [
+      {n: {th: 30, sh: 30}, f: {th: 30, sh: 30}},
+      {n: {th: 88, sh: -2}, f: {th: 88, sh: -2}, marks: [{at: 'nKnee', from: 'hip', to: 'nAnkle', label: '~90°', r: .06}]},
+      {n: {th: 88, sh: -2}, f: {th: 88, sh: -2}, ghost: false},
+    ],
+  },
+  pushup: {
+    view: 'side', anchor: 'nToe', track: ['shoulder'], refs: [SEVEN + ' (push-ups)', FEDB('Pushups')],
+    base: {n: {ft: 8, hd: 92, grip: {from: 'nToe', d: [.745, .03]}, bend: 'up'}, f: {ft: 8, hd: 92, grip: {from: 'nToe', d: [.745, .03]}, bend: 'up'}},
+    captions: ['Straight-arm plank, hands under shoulders', 'Lower your chest, body in one line', 'Press back up'],
+    frames: [
+      {t: 71.5, h: 73, n: {th: -71.5, sh: -71.5}, f: {th: -71.5, sh: -71.5}},
+      {t: 81, h: 82, n: {th: -81, sh: -81}, f: {th: -81, sh: -81}},
+      {t: 71.5, h: 73, n: {th: -71.5, sh: -71.5}, f: {th: -71.5, sh: -71.5}, ghostOf: 1},
+    ],
+  },
+  crunch: {
+    view: 'side', anchor: 'nAnkle', track: ['shoulder'], refs: [SEVEN + ' (abdominal crunches)'],
+    base: {...SUPINE, armsBehind: false, arm: [0, 0], n: {ua: 108, fa: [-84, .6], hd: [-84, .5]}, f: {ua: 108, fa: [-84, .6], hd: [-84, .5]}},
+    props: [{type: 'mat'}],
+    captions: ['On your back, knees bent, arms crossed', 'Curl head and shoulders up', 'Lower slowly'],
+    frames: [
+      KNEES_UP,
+      {...KNEES_UP, t: -75, h: -60, n: {...KNEES_UP.n, ua: 93, fa: [-99, .6], hd: [-99, .5]}, f: {...KNEES_UP.f, ua: 93, fa: [-99, .6], hd: [-99, .5]}},
+      {...KNEES_UP, ghostOf: 1},
+    ],
+  },
+  stepup: {
+    view: 'side', anchor: 'nToe', track: ['hip', 'fAnkle'], refs: [SEVEN + ' (step-up onto chair)'],
+    base: {n: {ua: -14, fa: 20}, f: {ua: 18, fa: 40}},
+    props: [{type: 'stepchair', at: 'nHeel'}],
+    captions: ['Whole foot on the chair seat', 'Press up and stand tall', 'Step down, switch legs'],
+    frames: [
+      {t: 8, h: 4, n: {th: 70, sh: -6}, f: {th: -3, sh: -5}, fit: {leg: 'n', y: .27}},
+      {t: 3, n: {th: 0, sh: -2}, f: {th: 40, sh: -18, ft: 78}, groundOn: 'n', lift: .27},
+      {t: 8, h: 4, n: {th: 70, sh: -6}, f: {th: -3, sh: -5}, fit: {leg: 'n', y: .27}, ghostOf: 1},
+    ],
+  },
+  airsquat: {
+    view: 'side', anchor: 'nToe', track: ['hip'], refs: [SEVEN + ' (squats)', FEDB('Bodyweight Squat')],
+    captions: ['Feet shoulder-width apart', 'Hips back, knees bent, arms forward', 'Push through your heels to stand'],
+    frames: [
+      {},
+      {t: 38, h: 22, n: {th: 80, sh: -28, ua: 84, fa: 88, hd: 88}, f: {th: 78, sh: -30, ua: 82, fa: 86, hd: 86},
+       marks: [{at: 'nKnee', from: 'hip', to: 'nAnkle', label: '~90°', r: .06}]},
+      {ghostOf: 1},
+    ],
+  },
+  dips: {
+    view: 'side', anchor: 'nToe', track: ['hip'], refs: [SEVEN + ' (triceps dips on a chair)', FEDB('Bench Dips')],
+    base: {n: {hd: 170, grip: {from: 'nToe', d: [-.52, .29]}, bend: 'back'}, f: {hd: 170, grip: {from: 'nToe', d: [-.5, .29]}, bend: 'back'}, fit: [{leg: 'n'}, {leg: 'f'}]},
+    props: [{type: 'dipchair', at: 'nWrist'}],
+    captions: ['Hands on the chair edge, hips just off', 'Bend elbows to lower your hips', 'Press up to straight arms'],
+    frames: [
+      {seat: .3, t: 4, h: 2, n: {th: 82, sh: -4}, f: {th: 82, sh: -4}},
+      {seat: .19, t: 8, h: 4, n: {th: 62, sh: -2}, f: {th: 62, sh: -2}, marks: [{at: 'nElbow', from: 'shoulder', to: 'nWrist', label: '~90°', r: .05}]},
+      {seat: .3, t: 4, h: 2, n: {th: 82, sh: -4}, f: {th: 82, sh: -4}, ghostOf: 1},
+    ],
+  },
+  plank: {
+    view: 'side', anchor: 'nToe', refs: [SEVEN + ' (plank)', FEDB('Plank')],
+    base: {n: {ft: 8, hd: 92, grip: {from: 'nToe', d: [.93, .025]}}, f: {ft: 8, hd: 92, grip: {from: 'nToe', d: [.93, .025]}}},
+    captions: ['Forearms down, knees down', 'Lift into a straight line and hold'],
+    frames: [
+      {t: 69, h: 72, n: {th: -69, sh: -92, ft: -100, grip: {from: 'nKnee', d: [.645, -.005]}}, f: {th: -69, sh: -92, ft: -100, grip: {from: 'nKnee', d: [.645, -.005]}}},
+      {t: 83, h: 84, n: {th: -83, sh: -83}, f: {th: -83, sh: -83}, ghost: false},
+    ],
+  },
+  highknees: {
+    view: 'side', anchor: 'hip', track: ['nKnee', 'fKnee'], refs: [SEVEN + ' (high knees running in place)'],
+    captions: ['Tall, arms bent', 'Drive one knee toward hip height', 'Switch quickly, land lightly'],
+    frames: [
+      {n: {ua: 4, fa: 80}, f: {ua: 2, fa: 78}},
+      {t: 3, n: {th: 90, sh: -8, ft: 70, ua: -30, fa: 40}, f: {th: -2, sh: -4, ft: 62, ua: 38, fa: 120}},
+      {t: 3, f: {th: 90, sh: -8, ft: 70, ua: -30, fa: 40}, n: {th: -2, sh: -4, ft: 62, ua: 38, fa: 120}},
+    ],
+  },
+  lunge: {
+    view: 'side', anchor: 'fToe', track: ['hip'], refs: [SEVEN + ' (lunges)', FEDB('Bodyweight Walking Lunge')],
+    base: {n: {ua: 8, fa: 50}, f: {ua: 6, fa: 48}},
+    captions: ['Stand tall', 'Step forward and lower both knees', 'Push back to standing, switch legs'],
+    frames: [
+      {},
+      {t: 2, n: {th: 82, sh: -2}, f: {th: -16, sh: -84, ft: 30}, fit: {leg: 'f'}, marks: [{at: 'nKnee', from: 'hip', to: 'nAnkle', label: '~90°', r: .06}]},
+      {ghostOf: 1},
+    ],
+  },
+  pushrot: {
+    view: 'side', anchor: 'hip', refs: [SEVEN + ' (push-up and rotation)'],
+    base: {n: {ft: 8, hd: 92, grip: {from: 'nToe', d: [.745, .03]}, bend: 'up'}, f: {ft: 8, hd: 92, grip: {from: 'nToe', d: [.745, .03]}, bend: 'up'}},
+    captions: ['Lower into a push-up', 'Turn onto one arm, reach up', 'Back to plank, then other side'],
+    frames: [
+      {t: 81, h: 82, n: {th: -81, sh: -81}, f: {th: -81, sh: -81}},
+      {view: 'front', t: 60, h: 45, ghost: false, l: {th: 60, sh: 60, ua: 180, fa: 180, hd: 180}, r: {th: -60, sh: -60, ua: 0, fa: 0, hd: [0, .15]}},
+      {t: 71.5, h: 73, n: {th: -71.5, sh: -71.5}, f: {th: -71.5, sh: -71.5}, ghost: false},
+    ],
+  },
+  sideplank: {
+    view: 'front', anchor: 'hip', refs: [SEVEN + ' (side plank)', FEDB('Side Bridge')],
+    captions: ['On your side, elbow under shoulder', 'Lift your hips into a straight line'],
+    frames: [
+      {t: 50, h: 40, l: {th: 90, sh: 90, ua: 50, fa: 50, hd: 50}, r: {th: -90, sh: -90, ua: 0, fa: [0, .1], hd: [0, .1]}},
+      {t: 72, h: 60, l: {th: 72, sh: 72, ua: 175, fa: 178, hd: 180}, r: {th: -72, sh: -72, ua: 0, fa: [0, .1], hd: [0, .1]}},
+    ],
+  },
+  burpee: {
+    view: 'side', anchor: 'hip', refs: [FEDB('Burpee')],
+    captions: ['Squat, hands on the floor', 'Jump or step back to a plank', 'Return and jump up, arms overhead'],
+    frames: [
+      {t: 52, h: 38, n: {th: 108, sh: -36, ua: 4, fa: 6, hd: 92, grip: {from: 'nToe', d: [.07, .02]}}, f: {th: 106, sh: -38, ua: 2, fa: 4, hd: 92, grip: {from: 'nToe', d: [.09, .02]}}, ghost: false},
+      {t: 71.5, h: 73, n: {th: -71.5, sh: -71.5, ft: 8, hd: 92, grip: {from: 'nToe', d: [.745, .03]}, bend: 'up'}, f: {th: -71.5, sh: -71.5, ft: 8, hd: 92, grip: {from: 'nToe', d: [.745, .03]}, bend: 'up'}, ghost: false},
+      {lift: .05, n: {ft: 52, sh: -6, ua: 172, fa: 176, hd: 178}, f: {ft: 52, sh: -8, ua: 168, fa: 174, hd: 176}, ghost: false},
+    ],
+  },
 };
 
 // Custom exercises choose a "closest posture template" by motion name.
-const MOTION_FIGURE = {march: 'march', side: 'step', walk: 'walk', heel: 'heels', punch: 'box', jack: 'stepjack', stairs: 'stairs', squat: 'sitstand', calf: 'calf', push: 'wallpush', hinge: 'hinge', abduct: 'abduct', curl: 'hamcurl', seatedleg: 'legext', bridge: 'bridge', supine: 'deadbug', row: 'row', biceps: 'curlband', shoulder: 'shoulder', neck: 'turn', nod: 'chin', open: 'chest', twist: 'twist', ankle: 'ankle', wrist: 'wrist', hands: 'hands', reach: 'reach', tilt: 'pelvic', balance: 'single', tandem: 'tandem', shift: 'weight', linewalk: 'linewalk', toe: 'toe', breathe: 'breath', seatedmarch: 'seatedmarch'};
+const MOTION_FIGURE = {march: 'march', side: 'step', walk: 'walk', heel: 'heels', punch: 'box', jack: 'stepjack', stairs: 'stairs', squat: 'sitstand', calf: 'calf', push: 'wallpush', hinge: 'hinge', abduct: 'abduct', curl: 'hamcurl', seatedleg: 'legext', bridge: 'bridge', supine: 'deadbug', row: 'row', biceps: 'curlband', shoulder: 'shoulder', neck: 'turn', nod: 'chin', open: 'chest', twist: 'twist', ankle: 'ankle', wrist: 'wrist', hands: 'hands', reach: 'reach', tilt: 'pelvic', balance: 'single', tandem: 'tandem', shift: 'weight', linewalk: 'linewalk', toe: 'toe', breathe: 'breath', seatedmarch: 'seatedmarch', jumpjack: 'jumpjack', wallsit: 'wallsit', pushup: 'pushup', crunch: 'crunch', stepup: 'stepup', airsquat: 'airsquat', dips: 'dips', plank: 'plank', highknees: 'highknees', lunge: 'lunge', pushrot: 'pushrot', sideplank: 'sideplank', burpee: 'burpee'};

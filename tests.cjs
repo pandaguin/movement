@@ -3,8 +3,9 @@ const nodes=new Map();const el=()=>({addEventListener(){},classList:{add(){},rem
 const context=vm.createContext({console,Date,JSON,Math,Number,Object,String,Set,Array,Boolean,structuredClone,crypto:require('node:crypto').webcrypto,localStorage:{getItem(){return null},setItem(){}},matchMedia:()=>({matches:false}),document:{querySelector(s){if(!nodes.has(s))nodes.set(s,el());return nodes.get(s)},querySelectorAll(){return []},addEventListener(){}},window:{},performance:{now:()=>10000},setTimeout(){},clearTimeout(){},setInterval(){return 1},clearInterval(){}});
 for(const f of ['data','motion','poses','score','logging','app'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8').replace(/render\(\);\s*if\(typeof initializeSync[\s\S]*$/,''),context);
 const run=s=>vm.runInContext(s,context);
-assert.equal(run('EXERCISES.length'),40);
-assert.equal(run('new Set(EXERCISES.map(e=>e.id)).size'),40);
+assert.equal(run('EXERCISES.length'),53);
+assert.equal(run('new Set(EXERCISES.map(e=>e.id)).size'),53);
+assert.equal(run("['jumpjack','wallsit','pushup','crunch','stepup','airsquat','dips','plank','highknees','lunge','pushrot','sideplank','burpee'].every(id=>get(id)&&FIGURES[id]&&EXERCISE_RATING[id])"),true,'seven-minute workout exercises are complete');
 assert.equal(run('EXERCISES.every(e=>e.instructions&&e.cue&&e.easier&&e.harder&&e.muscles.length&&e.benefits.length&&CATEGORIES[e.category])'),true);
 assert.equal(run("EXERCISES.every(e=>diagram(e.motion,e.category).includes('human-figure'))"),true);
 assert.equal(run("!diagram('march','Cardio',false).includes('<animate')"),true);
@@ -42,7 +43,7 @@ assert.equal(run("scoreRings().includes('class=\"rings\"')&&scoreRings().include
 assert.equal(run("state.logs=[];validBackup({version:1,...state,settings:{...state.settings,dailyPoints:20,weeklyPoints:120}})"),true);
 assert.equal(run("validBackup({version:1,...state,settings:{...state.settings,dailyPoints:0}})"),false);
 // Log an activity picker and details step.
-assert.equal(run("logPicker.search='';logPicker.category='All';manualLog();($('#log-list').innerHTML.match(/data-log-pick=/g)||[]).length"),40,'picker lists every exercise once');
+assert.equal(run("logPicker.search='';logPicker.category='All';manualLog();($('#log-list').innerHTML.match(/data-log-pick=/g)||[]).length"),53,'picker lists every exercise once');
 assert.equal(run("$('#log-list').innerHTML.includes('On your menu')&&$('#log-list').innerHTML.includes('outline-figure')&&$('#log-list').innerHTML.includes('pts/min')"),true);
 assert.equal(run("logPicker.category='Balance';manualLog();($('#log-list').innerHTML.match(/data-log-pick=/g)||[]).length"),4,'category filter');
 assert.equal(run("logPicker.category='All';logPicker.search='stair';manualLog();$('#log-list').innerHTML.includes('Steady stair climbing')&&($('#log-list').innerHTML.match(/data-log-pick=/g)||[]).length"),1,'search');
@@ -54,4 +55,4 @@ assert.equal(run("$('#modal').innerHTML.includes('data-delete-row=\"t1\"')&&$('#
 assert.equal(run("activityList('vigorous');($('#modal').innerHTML.match(/data-edit-row=/g)||[]).length"),1,'vigorous list only shows breaks with vigorous minutes');
 assert.equal(run("activityList('variety');$('#modal').innerHTML.includes('not yet this week')"),true,'variety list groups by category');
 assert.equal(run("editLog('t2');$('#modal').innerHTML.includes('Edit activity')&&$('#modal').innerHTML.includes('datetime-local')&&$('#modal').innerHTML.includes('Save changes')"),true,'edit opens prefilled with date and time');
-console.log('46 checks passed: library, outline figures, movement points, activity logging and editing, dates, adaptation, backup validation, timer.');
+console.log('47 checks passed: library, seven-minute workout, outline figures, movement points, activity logging and editing, dates, adaptation, backup validation, timer.');
