@@ -6,3 +6,6 @@ dist/qa-mobile.html
 .local/
 dist/server/
 dist/.openai/
+.env
+dist/audio/samples/
+dist/voice-samples.html

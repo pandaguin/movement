@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const nodes=new Map();const el=()=>({addEventListener(){},classList:{add(){},remove(){},toggle(){}},textContent:'',style:{},showModal(){this.open=true},close(){this.open=false},focus(){},querySelectorAll(){return []}});
 const context=vm.createContext({console,Date,JSON,Math,Number,Object,String,Set,Array,Boolean,structuredClone,crypto:require('node:crypto').webcrypto,localStorage:{getItem(){return null},setItem(){}},matchMedia:()=>({matches:false}),document:{querySelector(s){if(!nodes.has(s))nodes.set(s,el());return nodes.get(s)},querySelectorAll(){return []},addEventListener(){}},window:{},performance:{now:()=>10000},setTimeout(){},clearTimeout(){},setInterval(){return 1},clearInterval(){}});
-for(const f of ['data','motion','poses','score','logging','app'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8').replace(/render\(\);\s*if\(typeof initializeSync[\s\S]*$/,''),context);
+for(const f of ['data','motion','poses','score','logging','audio/manifest','voice','app'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8').replace(/render\(\);\s*if\(typeof initializeSync[\s\S]*$/,''),context);
 const run=s=>vm.runInContext(s,context);
 assert.equal(run('EXERCISES.length'),53);
 assert.equal(run('new Set(EXERCISES.map(e=>e.id)).size'),53);
@@ -55,9 +55,13 @@ assert.equal(run("$('#modal').innerHTML.includes('data-delete-row=\"t1\"')&&$('#
 assert.equal(run("activityList('vigorous');($('#modal').innerHTML.match(/data-edit-row=/g)||[]).length"),1,'vigorous list only shows breaks with vigorous minutes');
 assert.equal(run("activityList('variety');$('#modal').innerHTML.includes('not yet this week')"),true,'variety list groups by category');
 assert.equal(run("editLog('t2');$('#modal').innerHTML.includes('Edit activity')&&$('#modal').innerHTML.includes('datetime-local')&&$('#modal').innerHTML.includes('Save changes')"),true,'edit opens prefilled with date and time');
+// Recorded voice: every clip the app can request exists and matches the current exercise text.
+{const {createHash}=require('node:crypto'),man=run('VOICE_MANIFEST'),style=fs.readFileSync('scripts/generate-voice.mjs','utf8').match(/const STYLE = '([^']*)'/)[1];
+ const clips=run('voiceClips(EXERCISES)');assert.equal(clips.length,run('EXERCISES.length')*4+2);
+ if(man.voice){for(const c of clips){assert.equal(man.clips[c.key],createHash('sha256').update(man.voice+'|'+style+'|'+c.text).digest('hex').slice(0,12),'voice clip out of date: '+c.key+' (run node scripts/generate-voice.mjs --voice '+man.voice+')');assert.ok(fs.existsSync('dist/audio/'+c.key+'.m4a'),'missing clip '+c.key)}}}
 // Settings save on change, and invalid numbers are reverted.
 assert.equal(run("$('#daily').value='6';$('#weekly').value='30';$('#daily-points').value='20';$('#weekly-points').value='120';$('#times').value='10:00';$('#duration').value='90';saveSettings();[state.settings.daily,state.settings.weekly,state.settings.dailyPoints,state.settings.weeklyPoints,state.settings.duration].join()"),'6,30,20,120,90','settings save without a save button');
 assert.equal(run("$('#daily').value='99';saveSettings();state.settings.daily+'/'+$('#daily').value"),'6/6','out-of-range value is rejected and reverted');
 assert.equal(run("state.settings.equipment.join()"),'None','equipment follows the checkboxes');
 assert.equal(run("equipment='Mine';filter='All';search='';muscle='All';library();$('#app').innerHTML.includes(EXERCISES.filter(e=>e.equipment==='None').length+' exercises')"),true,'library defaults to the equipment you have');
-console.log('51 checks passed: library, seven-minute workout, outline figures, movement points, activity logging and editing, settings autosave, dates, adaptation, backup validation, timer.');
+console.log('52 checks passed: library, seven-minute workout, outline figures, movement points, activity logging and editing, settings autosave, voice clips, dates, adaptation, backup validation, timer.');

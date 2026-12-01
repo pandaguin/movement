@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const files=['index.html','style.css','data.js','motion.js','poses.js','guides.js','score.js','logging.js','sync.js','pages-client.js','config.js','app.js','icon.svg'];
+const files=['index.html','style.css','data.js','motion.js','poses.js','guides.js','score.js','logging.js','voice.js','audio/manifest.js','sync.js','pages-client.js','config.js','app.js','icon.svg'];
 const types={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',svg:'image/svg+xml'};
 const assets=Object.fromEntries(files.map(name=>['/'+name,{body:fs.readFileSync('dist/'+name,'utf8'),type:types[name.split('.').pop()]}]));
 const api=fs.readFileSync('worker/pages-auth.mjs','utf8').replaceAll('export async function','async function').replaceAll('export function','function')+'\n'+fs.readFileSync('worker/api.mjs','utf8').replace(/^import[^\n]+\n/,'').replaceAll('export async function','async function');
