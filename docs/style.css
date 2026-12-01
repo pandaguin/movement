@@ -47,3 +47,4 @@
 .history-item .iconbtn+.iconbtn{margin-left:-4px}
 @media(max-width:600px){.activity-row{flex-wrap:wrap}.activity-actions{margin-left:auto}.activity-row .activity-text{flex-basis:calc(100% - 66px)}[data-stat]:after{top:12px;right:12px;font-size:11px}}
 [data-stat] .label{padding-right:46px}
+button.stat{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
