@@ -42,7 +42,7 @@ function speak(text, clip) {
   let fellBack = false;
   const fallback = () => { if (!fellBack) { fellBack = true; deviceSpeak(text); } };
   voiceAudio.onerror = fallback;
-  voiceAudio.src = `audio/${clip}.mp3?v=${hash}`;
+  voiceAudio.src = `audio/${clip}.m4a?v=${hash}`;
   const p = voiceAudio.play();
   if (p && p.catch) p.catch(fallback);
 }

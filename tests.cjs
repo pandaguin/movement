@@ -58,7 +58,7 @@ assert.equal(run("editLog('t2');$('#modal').innerHTML.includes('Edit activity')&
 // Recorded voice: every clip the app can request exists and matches the current exercise text.
 {const {createHash}=require('node:crypto'),man=run('VOICE_MANIFEST'),style=fs.readFileSync('scripts/generate-voice.mjs','utf8').match(/const STYLE = '([^']*)'/)[1];
  const clips=run('voiceClips(EXERCISES)');assert.equal(clips.length,run('EXERCISES.length')*4+2);
- if(man.voice){for(const c of clips){assert.equal(man.clips[c.key],createHash('sha256').update(man.voice+'|'+style+'|'+c.text).digest('hex').slice(0,12),'voice clip out of date: '+c.key+' (run node scripts/generate-voice.mjs --voice '+man.voice+')');assert.ok(fs.existsSync('dist/audio/'+c.key+'.mp3'),'missing clip '+c.key)}}}
+ if(man.voice){for(const c of clips){assert.equal(man.clips[c.key],createHash('sha256').update(man.voice+'|'+style+'|'+c.text).digest('hex').slice(0,12),'voice clip out of date: '+c.key+' (run node scripts/generate-voice.mjs --voice '+man.voice+')');assert.ok(fs.existsSync('dist/audio/'+c.key+'.m4a'),'missing clip '+c.key)}}}
 // Settings save on change, and invalid numbers are reverted.
 assert.equal(run("$('#daily').value='6';$('#weekly').value='30';$('#daily-points').value='20';$('#weekly-points').value='120';$('#times').value='10:00';$('#duration').value='90';saveSettings();[state.settings.daily,state.settings.weekly,state.settings.dailyPoints,state.settings.weeklyPoints,state.settings.duration].join()"),'6,30,20,120,90','settings save without a save button');
 assert.equal(run("$('#daily').value='99';saveSettings();state.settings.daily+'/'+$('#daily').value"),'6/6','out-of-range value is rejected and reverted');

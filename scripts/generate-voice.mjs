@@ -1,13 +1,19 @@
 // Generates the spoken exercise guidance as audio files with OpenAI text-to-speech.
 //
 //   node scripts/generate-voice.mjs --samples        short sample in several voices → dist/audio/samples/
-//   node scripts/generate-voice.mjs --voice coral    every clip in one voice → dist/audio/ + dist/audio/manifest.js
+//   node scripts/generate-voice.mjs --voice ash      every clip in one voice → dist/audio/*.m4a + dist/audio/manifest.js
+//
+// Clips are compressed to 40 kbps mono AAC (.m4a) with macOS afconvert, about a
+// third of the size of OpenAI's MP3 output, so phones download far less.
 //
 // The API key is read from OPENAI_API_KEY or from a .env file in the project root
 // (gitignored). Clips whose text hasn't changed are skipped on later runs.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import os from 'node:os';
+import path from 'node:path';
 
 const MODEL = 'gpt-4o-mini-tts';
 const STYLE = 'A calm, warm, encouraging movement coach. Clear British English, unhurried pace, short natural pauses between sentences. Friendly but not cheesy.';
@@ -34,6 +40,14 @@ const ctx = vm.createContext({});
 vm.runInContext(fs.readFileSync('dist/data.js', 'utf8') + fs.readFileSync('dist/voice.js', 'utf8') + ';this.CLIPS=voiceClips(EXERCISES)', ctx);
 const clips = ctx.CLIPS;
 
+// MP3 from OpenAI → small mono AAC file.
+function compress(mp3, outFile) {
+  const tmp = path.join(os.tmpdir(), `movement-voice-${process.pid}.mp3`);
+  fs.writeFileSync(tmp, mp3);
+  execFileSync('afconvert', ['-f', 'm4af', '-d', 'aac', '-b', '40000', '-c', '1', tmp, outFile]);
+  fs.rmSync(tmp, {force: true});
+}
+
 if (args.includes('--samples')) {
   const text = clips.find(c => c.key === 'march-regular').text;
   fs.mkdirSync(`${OUT}/samples`, {recursive: true});
@@ -52,9 +66,9 @@ if (fs.existsSync(manifestFile)) Object.assign(old, JSON.parse(fs.readFileSync(m
 const manifest = {voice, model: MODEL, clips: {}};
 let made = 0, chars = 0;
 for (const c of clips) {
-  const hash = createHash('sha256').update(voice + '|' + STYLE + '|' + c.text).digest('hex').slice(0, 12), file = `${c.key}.mp3`;
+  const hash = createHash('sha256').update(voice + '|' + STYLE + '|' + c.text).digest('hex').slice(0, 12), file = `${c.key}.m4a`;
   if (!(old[c.key] === hash && fs.existsSync(`${OUT}/${file}`))) {
-    fs.writeFileSync(`${OUT}/${file}`, await tts(c.text, voice));
+    compress(await tts(c.text, voice), `${OUT}/${file}`);
     made++; chars += c.text.length;
     process.stdout.write(`\r${made} generated (${c.key})        `);
   }
