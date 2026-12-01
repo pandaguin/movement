@@ -20,6 +20,8 @@ Every exercise has an illustrated form guide: two or three outline figures (star
 
 Every logged break earns points: **minutes × exercise rating × effort factor**. The exercise rating is its approximate energy cost in METs from the Compendium of Physical Activities (e.g. breathing reset 1.3, march in place 4.0, stair climbing 6.0); custom exercises use a typical value for their category. The effort factor is 0.6 + 0.1 × the felt effort (1–10), so 4/10 counts as-is. The Today page shows three rings: today's points against the daily goal, this week's points against the weekly goal, and variety (categories covered this week). Goals default to 15 and 90 points and can be changed in Settings, which also lists every exercise's rating. The Progress tab shows points per day and by category. Points are calculated from the stored logs, so no extra data is synced.
 
+To log something you did without the timer, use **Log activity** on the Today page (a floating button on phones), the check button next to any exercise on your movement menu, or Progress → Log an activity. The picker has search, category filters and each exercise's drawing and intensity; the next step sets the time and felt effort and shows the points breakdown and its effect on today's ring before saving.
+
 ## Sync behavior
 
 The app reads and writes `/api/sync`. The server requires a trusted Sites identity or a signed, account-scoped Pages token, isolates every query by user ID, accepts bounded JSON batches and restricts cross-origin requests to the published Pages origin.
@@ -34,6 +36,7 @@ The first successful sync imports legacy local activities/preferences without ov
 - `dist/motion.js`: outline figure renderer (body proportions, poses, props, arrows)
 - `dist/poses.js`: per-exercise poses, captions and reference sources
 - `dist/guides.js`: three-step cues and NHS photo source mappings
+- `dist/logging.js`: Log activity picker and the save step with points breakdown
 - `dist/score.js`: movement points, intensity ratings, rings and score panels
 - `dist/sync.js`: outbox, merge, migration and sync status
 - `dist/app.js`: UI and session tracking
