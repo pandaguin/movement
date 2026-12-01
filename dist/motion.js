@@ -203,7 +203,7 @@ function buildPose(pose) {
   }
   // Hands that hold something: solve the arm so the wrist reaches a fixed point.
   let grips = false;
-  for (const side of ['n', 'f', 'l', 'r']) {
+  for (const side of p.view === 'front' ? ['l', 'r'] : ['n', 'f']) {
     const g = p[side] && p[side].grip;
     if (!g) continue;
     const from = fig.J[g.from || (p.view === 'front' ? 'hip' : 'nToe')];
@@ -250,6 +250,12 @@ function buildProps(fig, specs) {
     } else if (s.type === 'chairSide') { // front view: chair standing beside the figure, backrest under the hand
       const hand = J[s.at], out1 = Math.sign(hand[0] - J.hip[0]) || 1, bx = hand[0] + out1 * .01 * H, topY = hand[1] + .015 * H, seatY = -.3 * H, d = out1 * .24 * H;
       out.push({kind: 'line', pts: [P(bx, topY), P(bx, 0)], w: 3.2}, {kind: 'line', pts: [P(bx, seatY), P(bx + d, seatY)], w: 4}, {kind: 'line', pts: [P(bx + d, seatY), P(bx + d, 0)]}, {kind: 'line', pts: [P(bx - out1 * .02 * H, topY), P(bx + out1 * .02 * H, topY)], w: 3.2});
+    } else if (s.type === 'stepchair') { // chair seen from the side, its seat used as a step
+      const top = -(s.h || .27) * H, x0 = J[s.at][0] - f * .035 * H, x1 = x0 + f * .27 * H;
+      out.push({kind: 'line', pts: [P(x0, top), P(x1, top)], w: 4}, {kind: 'line', pts: [P(x0 + f * .015 * H, top), P(x0 + f * .015 * H, 0)]}, {kind: 'line', pts: [P(x1 - f * .015 * H, top), P(x1 - f * .015 * H, 0)]}, {kind: 'line', pts: [P(x1 - f * .01 * H, top), P(x1 + f * .02 * H, top - .3 * H)], w: 3.4});
+    } else if (s.type === 'dipchair') { // chair behind the figure; the hands rest on the front edge of the seat
+      const hand = J[s.at], top = hand[1] + .014 * H, x0 = hand[0] + f * .012 * H, x1 = x0 - f * .27 * H;
+      out.push({kind: 'line', pts: [P(x0, top), P(x1, top)], w: 4}, {kind: 'line', pts: [P(x0 - f * .015 * H, top), P(x0 - f * .015 * H, 0)]}, {kind: 'line', pts: [P(x1 + f * .015 * H, top), P(x1 + f * .015 * H, 0)]}, {kind: 'line', pts: [P(x1 + f * .01 * H, top), P(x1 - f * .02 * H, top - .3 * H)], w: 3.4});
     } else if (s.type === 'wallplane') { // wall running alongside the figure, behind it
       const xs = Object.values(J).map(p => p[0]);
       out.push({kind: 'plane', pts: [P(Math.min(...xs) - .45 * H, -(s.h || .95) * H), P(Math.max(...xs) + .45 * H, 0)]});

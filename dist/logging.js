@@ -121,6 +121,13 @@ function updateLog(uid, fields) {
   return updated;
 }
 
+// Remove a log. Sync records the removal as a tombstone, so it disappears on
+// every device and can't be revived by a device that still has an old copy.
+function deleteLog(uid) {
+  state.logs = state.logs.filter(l => l.uid !== uid);
+  save();
+}
+
 function editLog(uid, back) {
   const l = state.logs.find(x => x.uid === uid);
   if (!l) { toast('That activity no longer exists.'); return back ? back() : $('#modal').close(); }
@@ -156,6 +163,6 @@ function activityList(kind) {
     const uid = b.dataset.deleteRow, actions = b.closest('.activity-actions');
     actions.innerHTML = `<span class="confirm-text">Delete?</span><button type="button" class="btn small ghost" data-keep>Keep</button><button type="button" class="btn small danger" data-confirm>Delete</button>`;
     actions.querySelector('[data-keep]').onclick = reopen;
-    actions.querySelector('[data-confirm]').onclick = () => { state.logs = state.logs.filter(l => l.uid !== uid); save(); render(); toast('Activity deleted'); reopen(); };
+    actions.querySelector('[data-confirm]').onclick = () => { deleteLog(uid); render(); toast('Activity deleted'); reopen(); };
   });
 }

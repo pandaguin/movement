@@ -23,6 +23,9 @@ const EXERCISE_RATING = {
   single: 2.3, tandem: 2.0, weight: 2.3, linewalk: 2.5,
   // Recovery
   breath: 1.3, stroll: 2.8,
+  // Seven-minute workout (Klika & Jordan, ACSM Health & Fitness Journal, 2013) and burpees
+  jumpjack: 7.7, highknees: 8.0, burpee: 8.0, stepup: 5.0, airsquat: 5.0, lunge: 4.0, wallsit: 3.5,
+  pushup: 3.8, pushrot: 4.0, dips: 3.8, crunch: 3.8, plank: 3.8, sideplank: 3.5,
 };
 // Custom exercises (and logs of deleted ones) fall back to a typical value for their category.
 const CATEGORY_RATING = {Cardio: 4.0, Strength: 3.0, Mobility: 2.0, Balance: 2.2, Recovery: 1.5};
@@ -67,7 +70,7 @@ function scoreSettings() {
 <div class="notice">Points = <strong>minutes × exercise rating × effort factor</strong></div>
 <table class="score-table"><tr><th>Felt effort</th><td>2/10</td><td>4/10</td><td>6/10</td><td>8/10</td><td>10/10</td></tr><tr><th>Effort factor</th><td>×0.8</td><td>×1.0</td><td>×1.2</td><td>×1.4</td><td>×1.6</td></tr></table>
 <details class="mt"><summary>Ratings for every exercise (points per minute)</summary>${groups.map(([level, list]) => list.length ? `<h4>${level} <span class="muted small">${level === 'Vigorous' ? '6+ per minute' : level === 'Moderate' ? '3–6 per minute' : 'under 3 per minute'}</span></h4><ul class="rating-list">${list.map(e => `<li><span style="color:${CATEGORIES[e.category]}">●</span> ${esc(e.name)}<b>${exerciseRating(e).toFixed(1)}</b></li>`).join('')}</ul>` : '').join('')}</details>
-<button class="btn primary mt" data-save-goals>Save goals</button><p class="hint mt">Ratings are approximate energy costs (METs) from the Compendium of Physical Activities. Custom exercises use their category’s typical rating.</p></section>`;
+<p class="hint mt">Ratings are approximate energy costs (METs) from the Compendium of Physical Activities. Custom exercises use their category’s typical rating.</p></section>`;
 }
 
 // Progress: points per day this week and where they came from.
