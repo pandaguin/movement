@@ -18,6 +18,9 @@ a(`state.logs.push(${makeLog('activity-del')});save()`);await a('syncNow()');awa
 b("deleteLog('activity-del')");await b('syncNow()');await a('syncNow()');assert.equal(a("state.logs.some(l=>l.uid==='activity-del')"),false,'deletion reaches the other device');
 await a('syncNow()');await b('syncNow()');assert.equal(b("state.logs.some(l=>l.uid==='activity-del')"),false,'deleted entry is not revived');
 const fresh=client('alice');await fresh('syncNow()');assert.equal(fresh("state.logs.some(l=>l.uid==='activity-del')"),false,'a newly signed-in device never sees it');
+// Changing the menu in place right after a sync (as Add to menu does) still syncs and isn't reverted.
+await a('syncNow()');a("state.routine.push('calf');save()");await a('syncNow()');await a('syncNow()');assert.equal(a("state.routine.includes('calf')"),true,'menu change survives the next sync');await b('syncNow()');assert.equal(b("state.routine.includes('calf')"),true,'menu change reaches the other device');
+a("add('plank')");await a('syncNow()');await a('syncNow()');await b('syncNow()');assert.equal(a("state.routine.includes('plank')")+'/'+b("state.routine.includes('plank')"),'true/true','Add to menu from the library syncs');
 // Editing a logged activity on one device updates it on the other.
 a("updateLog('activity-b',{effort:8,seconds:120,notes:'edited'})");await a('syncNow()');await b('syncNow()');assert.equal(b("JSON.stringify((({effort,seconds,notes})=>({effort,seconds,notes}))(state.logs.find(x=>x.uid==='activity-b')))"),'{"effort":8,"seconds":120,"notes":"edited"}');
 await other('syncNow()');assert.equal(other('state.logs.length'),0);assert.equal(other('state.settings.daily'),4);
@@ -26,7 +29,7 @@ const before=a('state.routine.join()');const first=a('recommended().id');a(`skip
 // A newly connected browser must not revive a cloud tombstone with legacy data.
 const legacy=client('alice');legacy(`state.logs.push(${makeLog('activity-a')});syncBaseline=flattenState(state)`);await legacy('syncNow()');assert.equal(legacy("state.logs.some(l=>l.uid==='activity-a')"),false);
 assert.equal(a("EXERCISES.every(e=>FORM_STEPS[e.id]?.length===3)"),true);
-console.log('Sync integration passed: two devices, concurrent additions, deletion tombstones, account isolation, settings/menu/readiness, legacy migration, activity edits and deletions, skip and 53 form guides.');
+console.log('Sync integration passed: two devices, concurrent additions, deletion tombstones, account isolation, settings/menu/readiness, legacy migration, menu changes, activity edits and deletions, skip and 53 form guides.');
 const {makePagesToken,readPagesToken,pagesConnect}=await import('./worker/pages-auth.mjs');
 const testSecret='test-signing-key-is-not-a-production-credential';
 const token=await makePagesToken('alice',testSecret);

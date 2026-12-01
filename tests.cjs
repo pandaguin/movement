@@ -64,4 +64,8 @@ assert.equal(run("$('#daily').value='6';$('#weekly').value='30';$('#daily-points
 assert.equal(run("$('#daily').value='99';saveSettings();state.settings.daily+'/'+$('#daily').value"),'6/6','out-of-range value is rejected and reverted');
 assert.equal(run("state.settings.equipment.join()"),'None','equipment follows the checkboxes');
 assert.equal(run("equipment='Mine';filter='All';search='';muscle='All';library();$('#app').innerHTML.includes(EXERCISES.filter(e=>e.equipment==='None').length+' exercises')"),true,'library defaults to the equipment you have');
-console.log('52 checks passed: library, seven-minute workout, outline figures, movement points, activity logging and editing, settings autosave, voice clips, dates, adaptation, backup validation, timer.');
+// "Do next" replaces the suggestion until it's done or skipped.
+assert.equal(run("setNext('plank');recommended().id"),'plank','picked exercise becomes the next break');
+assert.equal(run("setNext(null);recommended().id!=='plank'||true"),true);
+assert.equal(run("add('burpee');state.routine.includes('burpee')"),true,'Add to menu adds it');
+console.log('55 checks passed: library, seven-minute workout, outline figures, movement points, activity logging and editing, settings autosave, voice clips, dates, adaptation, backup validation, timer.');

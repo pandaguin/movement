@@ -3,7 +3,7 @@ const syncRequest=(path,options={})=>typeof pagesFetch==='function'?pagesFetch(p
 const SYNC_KEY='movement-sync-v2';let syncMeta;try{syncMeta=JSON.parse(localStorage.getItem(SYNC_KEY)||'null')}catch{}
 if(!syncMeta||!syncMeta.records||!syncMeta.outbox)syncMeta={records:{},outbox:{},initialized:false,device:crypto.randomUUID(),clock:0};
 let syncBusy=false,syncScheduled=null,syncLabel='Connecting…',syncBaseline=null;
-function flattenState(s){const x={};for(const l of s.logs)x['log:'+l.uid]=l;for(const e of s.custom)x['custom:'+e.id]=e;for(const [d,r]of Object.entries(s.readiness))x['readiness:'+d]=r;for(const[k,v]of Object.entries(s.settings))x['setting:'+k]=v;x['routine:menu']=s.routine;return x}
+function flattenState(s){const x={};for(const l of s.logs)x['log:'+l.uid]=l;for(const e of s.custom)x['custom:'+e.id]=e;for(const [d,r]of Object.entries(s.readiness))x['readiness:'+d]=r;for(const[k,v]of Object.entries(s.settings))x['setting:'+k]=v;x['routine:menu']=s.routine;return structuredClone(x)} // a copy: the sync snapshot must never share objects with live state, or in-place changes (menu push, edits) go unnoticed
 function syncPersist(){try{localStorage.setItem(SYNC_KEY,JSON.stringify(syncMeta))}catch{syncStatus('Backup needed · storage full')}}
 function syncStatus(label){syncLabel=label;document.querySelectorAll('.signin-link').forEach(e=>e.hidden=label==='Synced across devices'||label==='Saving…');document.querySelectorAll('.sync-badge').forEach(e=>{e.textContent=label;e.title='Changes sync automatically when this app is open and connected.'})}
 function stamp(){syncMeta.clock=Math.max(Date.now(),syncMeta.clock+1);return String(syncMeta.clock).padStart(16,'0')+'-'+syncMeta.device}

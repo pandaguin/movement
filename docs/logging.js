@@ -108,7 +108,7 @@ ${manual ? `<div class="field"><label class="label" for="log-min">How long?</lab
       return;
     }
     const record = {uid: crypto.randomUUID(), id: e.id, name: e.name, category: e.category, muscles: e.muscles, benefits: e.benefits, ...fields, mode};
-    state.logs.push(record); save(); clearSession(); $('#modal').close(); render();
+    state.logs.push(record); if (typeof nextUp !== 'undefined' && nextUp === record.id) setNext(null); save(); clearSession(); $('#modal').close(); render();
     toast(lastSaveError ? 'Break recorded in memory. Export a backup now.' : `Break saved · +${showPoints(logPoints(record))} points`);
   };
 }
