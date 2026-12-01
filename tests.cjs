@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const nodes=new Map();const el=()=>({addEventListener(){},classList:{add(){},remove(){}},textContent:'',style:{}});
 const context=vm.createContext({console,Date,JSON,Math,Number,Object,String,Set,Array,Boolean,structuredClone,crypto:require('node:crypto').webcrypto,localStorage:{getItem(){return null},setItem(){}},matchMedia:()=>({matches:false}),document:{querySelector(s){if(!nodes.has(s))nodes.set(s,el());return nodes.get(s)},querySelectorAll(){return []},addEventListener(){}},window:{},performance:{now:()=>10000},setTimeout(){},clearTimeout(){},setInterval(){return 1},clearInterval(){}});
-for(const f of ['data','motion','poses','app'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8').replace(/render\(\);\s*if\(typeof initializeSync[\s\S]*$/,''),context);
+for(const f of ['data','motion','poses','score','app'])vm.runInContext(fs.readFileSync('dist/'+f+'.js','utf8').replace(/render\(\);\s*if\(typeof initializeSync[\s\S]*$/,''),context);
 const run=s=>vm.runInContext(s,context);
 assert.equal(run('EXERCISES.length'),40);
 assert.equal(run('new Set(EXERCISES.map(e=>e.id)).size'),40);
@@ -31,4 +31,14 @@ assert.equal(run("EXERCISES.every(e=>layoutFrames(FIGURES[e.id]).figs.every(f=>(
 assert.equal(run("EXERCISES.every(e=>layoutFrames(FIGURES[e.id]).figs.every(f=>Math.max(...[...f.groups.main,...f.groups.farLeg].flat().map(p=>p[1]))<1.5))"),true,'no body part sinks through the floor');
 assert.equal(run("Object.keys(MOTION_FIGURE).every(m=>FIGURES[MOTION_FIGURE[m]])&&EXERCISES.every(e=>MOTION_FIGURE[e.motion])"),true,'custom exercises map to a figure');
 assert.equal(run("diagram('punch','Cardio','custom-123').includes('outline-figure')"),true);
-console.log('27 checks passed: library, outline figures, dates, adaptation, backup validation, timer.');
+// Movement points.
+assert.equal(run("EXERCISES.every(e=>EXERCISE_RATING[e.id]>0)"),true,'every exercise has an intensity rating');
+assert.equal(run("Math.round(breakPoints(60,4,4)*100)/100"),4,'1 min at 4 pts/min, effort 4 = 4 points');
+assert.equal(run("Math.round(breakPoints(120,6,8)*100)/100"),16.8,'2 min at 6 pts/min, effort 8 = 16.8 points');
+assert.equal(run("exerciseRating({id:'custom-x',category:'Strength'})"),3,'custom exercises use the category rating');
+assert.equal(run("[intensityLabel(1.3),intensityLabel(3.5),intensityLabel(6)].join()"),'Light,Moderate,Vigorous');
+assert.equal(run("state.logs=[{seconds:60,effort:4,id:'march',category:'Cardio',day:dateKey()}];Math.round(sumPoints(todayLogs()))"),4);
+assert.equal(run("scoreRings().includes('class=\"rings\"')&&scoreRings().includes('4 / 15 pts')"),true,'Today ring shows points against the default goal');
+assert.equal(run("state.logs=[];validBackup({version:1,...state,settings:{...state.settings,dailyPoints:20,weeklyPoints:120}})"),true);
+assert.equal(run("validBackup({version:1,...state,settings:{...state.settings,dailyPoints:0}})"),false);
+console.log('36 checks passed: library, outline figures, movement points, dates, adaptation, backup validation, timer.');

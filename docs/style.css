@@ -12,3 +12,16 @@
 .outline-figure text{font-family:inherit}
 .source-photo-wrap{margin-top:12px}.source-photo-wrap summary{cursor:pointer;font-weight:600;padding:6px 0}
 .figure-note{margin-top:8px}
+.score-panel{display:flex;gap:28px;align-items:center;margin:0 0 20px;padding:22px 26px}
+.score-panel .rings{width:150px;height:150px;flex:none}
+.ring-legend{flex:1;min-width:0}.ring-legend .sectionhead{margin-bottom:6px}.ring-legend .linkbtn{font-size:13px}
+.ring-row{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}.ring-row:first-of-type{border-top:0}
+.ring-row i{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}.ring-row div{display:grid;gap:2px}.ring-row strong{font-size:17px}.ring-row small{opacity:.65;font-size:12px}
+.points-preview{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,183,102,.1);font-size:14px}.points-preview strong{color:#ffb766;font-size:16px}
+.intensity{font-size:12px;margin:6px 0 10px;font-weight:600}.intensity-light,.exercise-body .intensity-light{color:#8eacff}.intensity-moderate,.exercise-body .intensity-moderate{color:#ffb766}.intensity-vigorous,.exercise-body .intensity-vigorous{color:#ff8f7a}
+.score-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;text-align:center}.score-table th{text-align:left;font-weight:600;padding:6px 4px;opacity:.75}.score-table td{padding:6px 4px;border-left:1px solid rgba(255,255,255,.07)}
+#score details summary{cursor:pointer;font-weight:600}#score h4{margin:14px 0 6px;font-size:14px}
+.rating-list{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:13px}.rating-list li{display:flex;gap:8px;align-items:center}.rating-list b{margin-left:auto;font-variant-numeric:tabular-nums}
+.points-chart{position:relative}.points-chart:before{content:'';position:absolute;left:0;right:0;bottom:calc(var(--goal) + 24px);border-top:1px dashed rgba(255,183,102,.6)}
+.photo-missing-note{display:none}.photo-missing img{display:none}.photo-missing .photo-missing-note{display:block;padding:12px 0}
+@media(max-width:600px){.score-panel{flex-direction:column;align-items:stretch;gap:12px;padding:18px}.score-panel .rings{margin:0 auto;width:132px;height:132px}}
