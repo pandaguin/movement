@@ -12,7 +12,7 @@ No npm dependencies or installation required. The hosted runtime uses the Sites-
 
 ## Features
 
-40 exercises with muscle/benefit/equipment tags; a flexible movement menu and custom exercises; a skip button for the next suggested break; readiness-aware suggestions; spoken instructions; a 30–120 second timer; activity logs and weekly coverage.
+53 exercises with muscle/benefit/equipment tags, including all 12 exercises of the original seven-minute workout (Klika & Jordan, ACSM Health & Fitness Journal, 2013) plus burpees; a flexible movement menu and custom exercises; a skip button for the next suggested break; readiness-aware suggestions; spoken instructions; a 30–120 second timer; activity logs and weekly coverage.
 
 Every exercise has an illustrated form guide: two or three outline figures (start, movement, return/switch) drawn to standard anthropometric body proportions, with the previous position dashed underneath, arrows for the direction of movement and labels on key angles. Each pose is set from a listed reference photo (NHS exercise pages where available) and the written steps. Sixteen exercises also link the original NHS photograph for comparison. The illustrations are not clinically reviewed demonstrations. Open the guide before starting or pause the timer to review it.
 
