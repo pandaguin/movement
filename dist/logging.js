@@ -19,10 +19,10 @@ function logRow(e) {
 
 function manualLog(id) {
   if (id && get(id)) return feedback(get(id), lastSecondsFor(id), 'Regular', true);
-  modal(`<div class="modalhead"><h2>Log an activity</h2><button class="iconbtn" data-close aria-label="Close">${ico('close')}</button></div><input id="log-search" type="search" placeholder="Search exercises, muscles or benefits…" aria-label="Search exercises" value="${esc(logPicker.search)}" autocomplete="off"><div class="chips log-chips">${['All', ...Object.keys(CATEGORIES)].map(c => `<button type="button" class="chip ${logPicker.category === c ? 'active' : ''}" data-log-cat="${c}">${c}</button>`).join('')}</div><div id="log-list" class="log-list"></div>`);
+  modal(`<div class="modalhead"><h2>Log an activity</h2><button class="iconbtn" data-close aria-label="Close">${ico('close')}</button></div><input id="log-search" type="search" placeholder="Search exercises, muscles or benefits…" aria-label="Search exercises" value="${esc(logPicker.search)}" autocomplete="off"><div class="chips log-chips">${['All', ...Object.keys(CATEGORIES), 'Yoga'].map(c => `<button type="button" class="chip ${logPicker.category === c ? 'active' : ''}" data-log-cat="${c}">${c}</button>`).join('')}</div><div id="log-list" class="log-list"></div>`);
   const draw = () => {
     const q = logPicker.search.trim().toLowerCase(), cat = logPicker.category;
-    const match = e => (cat === 'All' || e.category === cat) && (!q || `${e.name} ${e.muscles} ${e.benefits} ${e.category}`.toLowerCase().includes(q));
+    const match = e => (cat === 'All' || (cat === 'Yoga' ? e.style === 'Yoga' : e.category === cat)) && (!q || `${e.name} ${e.muscles} ${e.benefits} ${e.category} ${e.style || ''}`.toLowerCase().includes(q));
     const list = all().filter(match);
     let html;
     if (!q && cat === 'All') {
