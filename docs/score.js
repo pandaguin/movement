@@ -26,6 +26,8 @@ const EXERCISE_RATING = {
   // Seven-minute workout (Klika & Jordan, ACSM Health & Fitness Journal, 2013) and burpees
   jumpjack: 7.7, highknees: 8.0, burpee: 8.0, stepup: 5.0, airsquat: 5.0, lunge: 4.0, wallsit: 3.5,
   pushup: 3.8, pushrot: 4.0, dips: 3.8, crunch: 3.8, plank: 3.8, sideplank: 3.5,
+  // Yoga (Compendium: hatha yoga about 2.5 METs; held standing poses a little higher, restorative poses lower)
+  mountain: 1.8, treepose: 2.3, warrior3: 3.0, chairpose: 3.3, warrior1: 3.0, warrior2: 3.0, boat: 3.0, catcow: 2.3, downdog: 2.8, triangle: 2.5, lowlunge: 2.5, cobra: 2.3, forwardfold: 2.3, seatedfold: 2.3, childpose: 1.5, legsupwall: 1.3, corpse: 1.3,
 };
 // Custom exercises (and logs of deleted ones) fall back to a typical value for their category.
 const CATEGORY_RATING = {Cardio: 4.0, Strength: 3.0, Mobility: 2.0, Balance: 2.2, Recovery: 1.5};

@@ -18,6 +18,7 @@ const NHS = {
   balance: 'https://www.nhs.uk/live-well/exercise/balance-exercises/',
   warmup: 'https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/',
 };
+const COMMONS = file => `https://commons.wikimedia.org/wiki/File:${file.replace(/ /g, '_')}`;
 const SEVEN = 'Klika & Jordan 2013, ACSM Health & Fitness Journal 17(3):8–13';
 const FEDB = name => `https://github.com/yuhonas/free-exercise-db (${name})`;
 
@@ -496,7 +497,162 @@ const FIGURES = {
       {lift: .05, n: {ft: 52, sh: -6, ua: 172, fa: 176, hd: 178}, f: {ft: 52, sh: -8, ua: 168, fa: 174, hd: 176}, ghost: false},
     ],
   },
+
+  // ---------------------------------------------------------------- Yoga
+  // Reference photos: Wikimedia Commons (see SOURCE_PHOTOS in guides.js for credits and licences).
+  mountain: {
+    view: 'front', anchor: 'hip', track: ['rWrist', 'lWrist'], refs: [COMMONS('Tadasana Yoga-Asana Nina-Mel.jpg')],
+    captions: ['Feet hip-width, weight even', 'Lengthen up, arms reaching (optional)'],
+    frames: [
+      {l: {th: 4, sh: -1, ua: 7, fa: 4}, r: {th: 4, sh: -1, ua: 7, fa: 4}},
+      {l: {th: 4, sh: -1, ua: 172, fa: 176, hd: 178}, r: {th: 4, sh: -1, ua: 172, fa: 176, hd: 178}},
+    ],
+  },
+  treepose: {
+    view: 'front', anchor: 'lToe', track: ['rAnkle'], refs: [COMMONS('Vriksasana Yoga-Asana Nina-Mel.jpg')],
+    base: {l: {th: 1, sh: 0, ua: 22, fa: [-118, .75], hd: [-165, .5]}, r: {ua: 22, fa: [-118, .75], hd: [-165, .5]}},
+    captions: ['Weight onto one foot, hands at chest', 'Foot to inner calf or thigh', 'Arms up if steady'],
+    frames: [
+      {r: {th: 3, sh: 0}},
+      {t: -1, r: {th: 70, sh: -82, ft: 'side'}},
+      {t: -1, r: {th: 70, sh: -82, ft: 'side', ua: 168, fa: 192, hd: 196}, l: {ua: 168, fa: 192, hd: 196}},
+    ],
+  },
+  warrior3: {
+    view: 'side', anchor: 'nToe', track: ['fAnkle', 'head'], refs: [COMMONS('Virabhadrasana III in Egypt.jpg')],
+    captions: ['Stand tall on one leg', 'Hinge forward, back leg lifts', 'Body and leg level, arms reach'],
+    frames: [
+      {n: {th: 1, sh: -1}, f: {th: -2, sh: -30, ft: 62}, groundOn: 'n'},
+      {t: 55, h: 52, n: {th: 3, sh: -3, ua: 20, fa: 30}, f: {th: -52, sh: -54, ft: 30}, groundOn: 'n'},
+      {t: 88, h: 86, n: {th: 4, sh: -3, ua: 92, fa: 92, hd: 92}, f: {th: -88, sh: -88, ft: 0}, groundOn: 'n'},
+    ],
+  },
+  chairpose: {
+    view: 'side', anchor: 'nToe', track: ['hip', 'nWrist'], refs: [COMMONS('Utkatasana Yoga-Asana Nina-Mel.jpg')],
+    captions: ['Stand tall', 'Sit back, arms reach up', 'Hold, weight in your heels'],
+    frames: [
+      {},
+      {t: 28, h: 20, n: {th: 62, sh: -24, ua: 150, fa: 152, hd: 154}, f: {th: 60, sh: -26, ua: 148, fa: 150, hd: 152}, marks: [{at: 'hip', from: 'up', to: 'shoulder', label: '~30°', r: .09}]},
+      {t: 28, h: 20, n: {th: 62, sh: -24, ua: 150, fa: 152, hd: 154}, f: {th: 60, sh: -26, ua: 148, fa: 150, hd: 152}, ghost: false},
+    ],
+  },
+  warrior1: {
+    view: 'side', anchor: 'nToe', track: ['fAnkle', 'nWrist'], refs: [COMMONS('Virabhadrasana I - Warrior Pose I.jpg')],
+    captions: ['Stand tall', 'Step back, bend the front knee', 'Arms up, hips facing forward'],
+    frames: [
+      {},
+      {t: 2, n: {th: 62, sh: -6}, f: {th: -30, sh: -30, ft: 90}, groundOn: 'n', fit: {leg: 'f'}},
+      {t: 0, h: -6, n: {th: 74, sh: -4, ua: 176, fa: 178, hd: 180}, f: {th: -34, sh: -34, ft: 90, ua: 174, fa: 177, hd: 179}, groundOn: 'n', fit: {leg: 'f'}, marks: [{at: 'nKnee', from: 'hip', to: 'nAnkle', label: '~90°', r: .06}]},
+    ],
+  },
+  warrior2: {
+    view: 'front', anchor: 'lToe', track: ['hip'], refs: [COMMONS('Warrior II.jpg')],
+    captions: ['Feet wide, arms out', 'Bend the front knee over the ankle', 'Gaze over the front hand'],
+    frames: [
+      {l: {th: 26, sh: 26, ua: 90, fa: 90, hd: 92}, r: {th: 26, sh: 26, ua: 90, fa: 90, hd: 92}, fit: {leg: 'r'}},
+      {l: {th: 30, sh: 30, ua: 90, fa: 90, hd: 92}, r: {th: 60, sh: 4, ft: 'side', ua: 90, fa: 90, hd: 92}, fit: {leg: 'r'}},
+      {turn: 55, l: {th: 30, sh: 30, ua: 90, fa: 90, hd: 92}, r: {th: 60, sh: 4, ft: 'side', ua: 90, fa: 90, hd: 92}, fit: {leg: 'r'}, ghost: false},
+    ],
+  },
+  boat: {
+    view: 'side', anchor: 'hip', track: ['nAnkle', 'head'], refs: [COMMONS('Paripurna-Navasana Yoga-Asana Nina-Mel.jpg')],
+    captions: ['Sit, knees bent, hold your thighs', 'Lean back, lift the shins level', 'Reach your arms forward'],
+    frames: [
+      {t: -12, h: -6, n: {th: 132, sh: 22, ft: 92, ua: 34, fa: 78}, f: {th: 130, sh: 20, ft: 92, ua: 30, fa: 76}, fit: [{leg: 'n'}, {leg: 'f'}]},
+      {t: -32, h: -18, n: {th: 138, sh: 88, ft: 120, ua: 40, fa: 80}, f: {th: 136, sh: 86, ft: 120, ua: 36, fa: 78}},
+      {t: -34, h: -20, n: {th: 138, sh: 88, ft: 120, ua: 90, fa: 90, hd: 90}, f: {th: 136, sh: 86, ft: 120, ua: 88, fa: 88, hd: 88}},
+    ],
+  },
+  catcow: {
+    view: 'side', anchor: 'nKnee', track: ['head', 'hip'], refs: [COMMONS('Yoga at Your Park - Bitilasana.jpg')],
+    base: {t: 72, n: {th: 0, sh: -90, ft: -96, hd: 92, grip: {from: 'nKnee', d: [.275, -.006]}}, f: {th: 0, sh: -90, ft: -96, hd: 92, grip: {from: 'nKnee', d: [.29, -.006]}}},
+    captions: ['Hands under shoulders, knees under hips', 'Breathe in: belly sinks, chest lifts', 'Breathe out: round the back'],
+    frames: [{h: 78}, {curve: .08, h: 38}, {t: 76, curve: -.08, h: 145}],
+  },
+  downdog: {
+    view: 'side', anchor: 'nWrist', track: ['hip'], refs: [COMMONS('Downward-Facing-Dog.JPG')],
+    captions: ['Hands and knees, toes tucked', 'Lift the hips up and back', 'Lengthen, heels toward the floor'],
+    frames: [
+      {t: 72, h: 78, n: {th: 0, sh: -90, ft: -170, hd: 92, grip: {from: 'nKnee', d: [.275, -.006]}}, f: {th: 0, sh: -90, ft: -170, hd: 92, grip: {from: 'nKnee', d: [.29, -.006]}}},
+      {t: 128, h: 140, n: {th: -18, sh: -40, ft: 60, hd: 92, grip: {from: 'nToe', d: [.55, .03]}}, f: {th: -18, sh: -40, ft: 60, hd: 92, grip: {from: 'nToe', d: [.55, .03]}}, fit: [{leg: 'n'}, {leg: 'f'}]},
+      {t: 132, h: 142, n: {th: -32, sh: -32, ft: 88, hd: 92, grip: {from: 'nToe', d: [.6, .03]}}, f: {th: -32, sh: -32, ft: 88, hd: 92, grip: {from: 'nToe', d: [.6, .03]}}, ghostOf: 0},
+    ],
+  },
+  triangle: {
+    view: 'front', anchor: 'lToe', track: ['rWrist', 'lWrist'], refs: [COMMONS('Trikonasana Yoga-Asana Nina-Mel.jpg')],
+    base: {l: {th: 26, sh: 26}, r: {th: 26, sh: 26, ft: 'side'}, fit: {leg: 'r'}},
+    captions: ['Legs wide and straight, arms out', 'Tilt sideways over the front leg', 'Hand to the shin, other arm up'],
+    frames: [
+      {l: {ua: 90, fa: 90, hd: 92}, r: {ua: 90, fa: 90, hd: 92}},
+      {t: 30, h: 28, l: {ua: 122, fa: 124, hd: 126}, r: {ua: 58, fa: 56, hd: 54}},
+      {t: 62, h: 50, l: {ua: 180, fa: 180, hd: 180}, r: {ua: 4, fa: 2, hd: 0}},
+    ],
+  },
+  lowlunge: {
+    view: 'side', anchor: 'nToe', track: ['hip', 'nWrist'], refs: [COMMONS('Jóga Anjaneyasana.jpg')],
+    captions: ['Lunge, back knee down', 'Hands on the front thigh', 'Hips forward, arms up'],
+    frames: [
+      {t: 4, n: {th: 74, sh: -6, ua: 40, fa: 70}, f: {th: -14, sh: -92, ft: -100, ua: 36, fa: 68}, fit: {leg: 'n'}},
+      {t: 6, n: {th: 76, sh: -2, ua: 46, fa: 46}, f: {th: -24, sh: -92, ft: -100, ua: 44, fa: 46}, fit: {leg: 'n'}},
+      {t: -4, h: -8, n: {th: 80, sh: 8, ua: 176, fa: 178, hd: 180}, f: {th: -34, sh: -92, ft: -100, ua: 174, fa: 176, hd: 178}, fit: {leg: 'n'}},
+    ],
+  },
+  cobra: {
+    view: 'side', anchor: 'nToe', track: ['head', 'shoulder'], refs: [COMMONS('Bhujangasana Yoga-Asana Nina-Mel.jpg')],
+    base: {n: {th: -90, sh: -91, ft: -92, hd: 92, bend: 'back'}, f: {th: -90, sh: -91, ft: -92, hd: 92, bend: 'back'}},
+    captions: ['Face down, hands under shoulders', 'Lift the chest, elbows bent', 'Lower slowly'],
+    frames: [
+      {t: 88, h: 96, n: {grip: {from: 'hip', d: [.26, -.035]}}, f: {grip: {from: 'hip', d: [.27, -.035]}}},
+      {t: 64, h: 40, n: {grip: {from: 'hip', d: [.26, -.035]}}, f: {grip: {from: 'hip', d: [.27, -.035]}}},
+      {t: 88, h: 96, n: {grip: {from: 'hip', d: [.26, -.035]}}, f: {grip: {from: 'hip', d: [.27, -.035]}}, ghostOf: 1},
+    ],
+  },
+  forwardfold: {
+    view: 'side', anchor: 'nToe', track: ['head'], refs: [COMMONS('Uttanasana.jpg')],
+    captions: ['Stand tall, knees soft', 'Hinge at the hips', 'Let the upper body hang'],
+    frames: [
+      {},
+      {t: 80, h: 88, n: {th: 8, sh: -6, ua: 4, fa: 6}, f: {th: 6, sh: -8, ua: 2, fa: 4}},
+      {t: 158, h: 176, n: {th: 14, sh: -12, hd: 92, grip: {from: 'nToe', d: [.06, .02]}, bend: 'back'}, f: {th: 12, sh: -14, hd: 92, grip: {from: 'nToe', d: [.07, .02]}, bend: 'back'}},
+    ],
+  },
+  seatedfold: {
+    view: 'side', anchor: 'hip', track: ['head'], refs: [COMMONS('Paschimottanasana.jpg')],
+    base: {n: {th: 90, sh: 90, ft: 166}, f: {th: 89, sh: 89, ft: 166}},
+    captions: ['Sit tall, legs straight', 'Lengthen the spine, arms up', 'Hinge forward toward the feet'],
+    frames: [
+      {t: -2, n: {ua: 10, fa: 14}, f: {ua: 8, fa: 12}},
+      {t: -4, h: -4, n: {ua: 174, fa: 176, hd: 178}, f: {ua: 172, fa: 175, hd: 177}},
+      {t: 56, h: 66, n: {grip: {from: 'nAnkle', d: [-.04, .05]}}, f: {grip: {from: 'nAnkle', d: [-.03, .05]}}},
+    ],
+  },
+  childpose: {
+    view: 'side', anchor: 'nKnee', track: ['head'], refs: [COMMONS('Balasana.JPG')],
+    base: {n: {th: 60, sh: -90, ft: -96}, f: {th: 59, sh: -90, ft: -96}},
+    captions: ['Kneel, sit back toward your heels', 'Fold forward, arms stretched ahead', 'Rest the forehead and breathe'],
+    frames: [
+      {t: 0, n: {ua: 22, fa: 60}, f: {ua: 20, fa: 58}},
+      {t: 52, h: 78, curve: -.03, n: {ua: 100, fa: 96, hd: 94}, f: {ua: 98, fa: 94, hd: 92}},
+      {t: 88, h: 166, curve: -.06, n: {hd: 92, grip: {from: 'hip', d: [.6, -.13]}}, f: {hd: 92, grip: {from: 'hip', d: [.61, -.13]}}},
+    ],
+  },
+  legsupwall: {
+    view: 'side', anchor: 'hip', track: ['nAnkle'], refs: [COMMONS('Viparita-Karani Yoga-Asana Nina-Mel.jpg') + ' (classical version; guide shows the wall-supported version)'],
+    base: SUPINE, props: [{type: 'wall', at: 'hip', dx: .1}, {type: 'mat'}],
+    captions: ['On your back, feet on the wall', 'Straighten your legs up the wall', 'Arms relaxed, breathe'],
+    frames: [
+      {t: -90, n: {th: 150, sh: 92, ft: 175}, f: {th: 148, sh: 90, ft: 175}},
+      {t: -90, n: {th: 178, sh: 178, ft: 178}, f: {th: 176, sh: 176, ft: 176}},
+      {t: -90, n: {th: 178, sh: 178, ft: 178, ua: 140, fa: 120}, f: {th: 176, sh: 176, ft: 176, ua: 138, fa: 118}, ghost: false},
+    ],
+  },
+  corpse: {
+    view: 'side', anchor: 'hip', track: ['nAnkle'], refs: [COMMONS('Shavasana.jpg')],
+    base: SUPINE, props: [{type: 'mat'}],
+    captions: ['Lie down, knees bent', 'Extend your legs and let go'],
+    frames: [KNEES_UP, {t: -90, n: {th: 90, sh: 90, ft: 150}, f: {th: 89, sh: 89, ft: 150}}],
+  },
 };
 
 // Custom exercises choose a "closest posture template" by motion name.
-const MOTION_FIGURE = {march: 'march', side: 'step', walk: 'walk', heel: 'heels', punch: 'box', jack: 'stepjack', stairs: 'stairs', squat: 'sitstand', calf: 'calf', push: 'wallpush', hinge: 'hinge', abduct: 'abduct', curl: 'hamcurl', seatedleg: 'legext', bridge: 'bridge', supine: 'deadbug', row: 'row', biceps: 'curlband', shoulder: 'shoulder', neck: 'turn', nod: 'chin', open: 'chest', twist: 'twist', ankle: 'ankle', wrist: 'wrist', hands: 'hands', reach: 'reach', tilt: 'pelvic', balance: 'single', tandem: 'tandem', shift: 'weight', linewalk: 'linewalk', toe: 'toe', breathe: 'breath', seatedmarch: 'seatedmarch', jumpjack: 'jumpjack', wallsit: 'wallsit', pushup: 'pushup', crunch: 'crunch', stepup: 'stepup', airsquat: 'airsquat', dips: 'dips', plank: 'plank', highknees: 'highknees', lunge: 'lunge', pushrot: 'pushrot', sideplank: 'sideplank', burpee: 'burpee'};
+const MOTION_FIGURE = {march: 'march', side: 'step', walk: 'walk', heel: 'heels', punch: 'box', jack: 'stepjack', stairs: 'stairs', squat: 'sitstand', calf: 'calf', push: 'wallpush', hinge: 'hinge', abduct: 'abduct', curl: 'hamcurl', seatedleg: 'legext', bridge: 'bridge', supine: 'deadbug', row: 'row', biceps: 'curlband', shoulder: 'shoulder', neck: 'turn', nod: 'chin', open: 'chest', twist: 'twist', ankle: 'ankle', wrist: 'wrist', hands: 'hands', reach: 'reach', tilt: 'pelvic', balance: 'single', tandem: 'tandem', shift: 'weight', linewalk: 'linewalk', toe: 'toe', breathe: 'breath', seatedmarch: 'seatedmarch', jumpjack: 'jumpjack', wallsit: 'wallsit', pushup: 'pushup', crunch: 'crunch', stepup: 'stepup', airsquat: 'airsquat', dips: 'dips', plank: 'plank', highknees: 'highknees', lunge: 'lunge', pushrot: 'pushrot', sideplank: 'sideplank', burpee: 'burpee', mountain: 'mountain', treepose: 'treepose', warrior3: 'warrior3', chairpose: 'chairpose', warrior1: 'warrior1', warrior2: 'warrior2', boat: 'boat', catcow: 'catcow', downdog: 'downdog', triangle: 'triangle', lowlunge: 'lowlunge', cobra: 'cobra', forwardfold: 'forwardfold', seatedfold: 'seatedfold', childpose: 'childpose', legsupwall: 'legsupwall', corpse: 'corpse'};

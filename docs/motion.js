@@ -118,10 +118,10 @@ function buildSide(pose) {
   const P = mergePose(SIDE_DEFAULT, pose), J = {}, groups = {farArm: [], farLeg: [], main: [], nearArm: []};
   const hip = [0, 0], up = dirUp(P.t);
   J.hip = hip;
-  const arm = P.arm || [0, 0], shoulder = place(hip, up, [[P.shrug[0] + arm[0], SEG.trunk + P.shrug[1] + arm[1]]])[0];
+  const arm = P.arm || [0, 0], shoulder = place(hip, up, [[P.shrug[0] + arm[0] + (P.curve || 0) * Math.sin(Math.PI * .9), SEG.trunk + P.shrug[1] + arm[1]]])[0];
   J.shoulder = shoulder;
-  const belly = P.belly || 0;
-  const torso = place(hip, up, TORSO_SIDE.map(([v, u]) => u > .25 ? [v + P.shrug[0] * (u - .25) / .08, u + P.shrug[1] * Math.min(1, (u - .25) / .05)] : [v > 0 && u > .02 ? v + belly * Math.sin(Math.PI * Math.min(1, u / .3)) : v, u]));
+  const belly = P.belly || 0, curve = P.curve || 0, bend = u => curve * Math.sin(Math.PI * Math.min(1, Math.max(0, u / .32)));
+  const torso = place(hip, up, TORSO_SIDE.map(([v, u]) => u > .25 ? [v + P.shrug[0] * (u - .25) / .08, u + P.shrug[1] * Math.min(1, (u - .25) / .05)] : [(v > 0 && u > .02 ? v + belly * Math.sin(Math.PI * Math.min(1, u / .3)) : v) + bend(u), u]));
   const neckBase = place(hip, up, [[-.004 + P.shrug[0] * .5, SEG.trunk + .022 + P.shrug[1] * .5]])[0];
   const headUp = dirUp(P.h), neckTop = vAdd(neckBase, headUp, SEG.neck * FIG_H);
   J.neck = neckBase; J.head = place(neckTop, headUp, [[.02, .06]])[0]; J.nose = place(neckTop, headUp, [[.083, .046]])[0];
